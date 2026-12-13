@@ -4,48 +4,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Post</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <title>Post — MATHASILV's LAB</title>
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
 
 <body>
-  <table class="main-container" cellspacing="0" cellpadding="0">
-    <tr>
-      <td colspan="2" style="background-color:#000022;padding:10px;border-bottom:4px solid #C0C0C0;">
-        <div class="marquee-container">
-          <marquee scrollamount="5" scrolldelay="100">
-            POST VIEWER — LOADING FROM posts/<id>.html
-          </marquee>
+  <div class="chrome-chassis" id="top">
+    <div class="os-titlebar">
+      <div class="os-titlebar-left">
+        <span class="aqua-orbs" aria-hidden="true">
+          <span class="aqua-orb aqua-orb--cyan"></span>
+          <span class="aqua-orb aqua-orb--silver"></span>
+          <span class="aqua-orb aqua-orb--lime"></span>
+        </span>
+        <span class="os-titlebar-label" id="post-bar-label">MATHASILV_LAB // POST_VIEWER</span>
+      </div>
+      <div class="os-titlebar-right">
+        <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="os-clock-pill" id="os-clock">00:00:00</span>
+      </div>
+    </div>
+
+    <header class="deck-header">
+      <div class="header-grid header-grid--compact">
+        <div class="porthole-visor">
+          <div class="porthole-visor-inner">
+            <img src="photos/spinning-planet.gif" alt="Spinning Planet" loading="lazy" />
+          </div>
         </div>
-      </td>
-    </tr>
 
-    <tr>
-      <!-- LEFT NAV -->
-      <td valign="top" width="200" style="background-color:#C0C0C0;border-right:2px solid #606060;padding:10px;">
+        <div class="header-brand">
+          <div class="wordmark-bezel">
+            <h1 class="chrome-wordmark">MATHASILV's LAB</h1>
+          </div>
+          <div class="brand-subtitle-row">
+            <span class="brand-pill">TRANSMISSION READER</span>
+          </div>
+        </div>
+
+        <div class="porthole-visor">
+          <div class="porthole-visor-inner">
+            <img src="photos/satellite.gif" alt="Satellite" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-container">
+        <span class="marquee-tag">READER</span>
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            POST VIEWER — STREAMING DOCUMENT FROM posts/&lt;id&gt;.html — CLICK EMBEDDED IMAGES TO ZOOM
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="deck-body">
+      <aside class="deck-sidebar">
         <div id="site-nav"></div>
-      </td>
 
-      <!-- MAIN -->
-      <td valign="top" style="padding:20px;">
-        <div id="post-root" class="panel-inset">Carregando...</div>
-        <hr class="retro" />
-        <p style="margin:0;">
-          <a href="projects.html">&larr; Voltar para posts</a>
-        </p>
-      </td>
-    </tr>
+        <section class="chrome-module">
+          <div class="module-bar">
+            <h4 class="module-title">NAVIGATION</h4>
+            <span class="aqua-orb aqua-orb--cyan" aria-hidden="true"></span>
+          </div>
+          <div style="text-align:center;">
+            <a href="projects.html" class="nav-btn">
+              <span>← VOLTAR POSTS</span>
+              <span class="nav-led" aria-hidden="true"></span>
+            </a>
+          </div>
+        </section>
+      </aside>
 
-    <tr>
-      <td colspan="2" align="center"
-        style="background-color:#000000;border-top:4px solid #C0C0C0;padding:10px;color:#666;">
-        <p style="font-size:10px;">
-          COPYRIGHT &copy; 1999-2026 MATHASILV. ALL RIGHTS RESERVED.
-          LAST MODIFIED <span id="last-mod"></span>
-        </p>
-      </td>
-    </tr>
-  </table>
+      <main class="deck-main">
+        <article class="chrome-module">
+          <div class="module-bar module-bar--bondi">
+            <h2 class="module-title" id="post-module-title">TRANSMISSION</h2>
+            <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
+          </div>
+
+          <div id="post-root" class="lcd-screen">Carregando...</div>
+
+          <hr class="retro" />
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <a href="projects.html" class="view-all-btn">← VOLTAR PARA POSTS</a>
+            <a href="#top" class="mini-pill-link">▲ TOPO</a>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <footer class="deck-footer">
+      <div class="footer-plate">
+        COPYRIGHT &copy; 1999–2026 MATHASILV. ALL RIGHTS RESERVED. &nbsp;|&nbsp;
+        LAST MODIFIED <span id="last-mod"></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CHROMECORE WINDOW LIGHTBOX -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de imagem">
+    <div class="lightbox-window">
+      <div class="lightbox-bar">
+        <span>◈ IMAGE VIEWER // POST MEDIA</span>
+        <button id="lightbox-close" type="button">CLOSE [ESC]</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="Lightbox image" />
+        <div id="lightbox-info"></div>
+      </div>
+    </div>
+  </div>
 
   <script src="assets/site.js"></script>
   <script src="assets/nav.js"></script>
@@ -56,16 +127,11 @@
       var id = params.get("id");
 
       var root = document.getElementById("post-root");
+      var barLabel = document.getElementById("post-bar-label");
+      var modTitle = document.getElementById("post-module-title");
 
-      // Validação: id deve ser apenas [a-z0-9-] pra evitar path traversal
-      // (impede ?id=../foo) e nomes estranhos.
-      function fail(msg, linkBack) {
+      function fail(msg) {
         root.textContent = msg;
-        if (linkBack) {
-          var a = document.createElement("p");
-          a.innerHTML = '<p style="margin-top:10px;"><a href="projects.html">&larr; Voltar para posts</a></p>';
-          root.parentNode.insertBefore(a, null);
-        }
       }
 
       if (!id) {
@@ -73,9 +139,11 @@
         return;
       }
       if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) {
-        fail("Erro: id de post inválido: \"" + id + "\"");
+        fail('Erro: id de post inválido: "' + id + '"');
         return;
       }
+
+      if (barLabel) barLabel.textContent = "MATHASILV_LAB // POSTS/" + id.toUpperCase() + ".HTML";
 
       fetch("posts/" + encodeURIComponent(id) + ".html")
         .then(function (r) {
@@ -84,17 +152,31 @@
         })
         .then(function (html) {
           root.innerHTML = html;
-          // Atualiza o <title> com base no manifesto (nice-to-have).
+
+          // Normalize ../photos/ paths and enable lightbox zoom on embedded post images
+          root.querySelectorAll("img").forEach(function (img) {
+            var rawSrc = img.getAttribute("src") || "";
+            if (rawSrc.indexOf("../photos/") === 0) {
+              img.setAttribute("src", rawSrc.replace(/^\.\.\//, ""));
+            }
+            if (!img.hasAttribute("data-lightbox")) {
+              img.setAttribute("data-lightbox", img.alt || id);
+            }
+          });
+
           fetch("posts/posts.json")
             .then(function (r) { return r.json(); })
             .then(function (posts) {
               var p = posts.filter(function (x) { return x.id === id; })[0];
-              if (p && p.title) document.title = p.title;
+              if (p && p.title) {
+                document.title = p.title + " — MATHASILV's LAB";
+                if (modTitle) modTitle.textContent = "TRANSMISSION // " + (p.date || id.toUpperCase());
+              }
             })
-            .catch(function () { /* manifesto opcional aqui */ });
+            .catch(function () {});
         })
         .catch(function () {
-          fail("Post não encontrado: posts/" + id + ".html", true);
+          fail("Post não encontrado: posts/" + id + ".html");
         });
     })();
   </script>

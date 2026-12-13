@@ -5,356 +5,280 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MATHASILV's LAB</title>
-  <link rel="stylesheet" href="assets/style.css">
-  <style>
-    /* thumbs da home: 100x100 (galeria usa 200x150 via classe inline/cáp) */
-    #gallery-preview .photo-frame img {
-      width: 100px;
-      height: 100px;
-    }
-
-    /* botão Win9x do player de rádio */
-    .retro-btn {
-      width: 100%;
-      background: #C0C0C0;
-      border: 2px solid;
-      border-color: #FFFFFF #000000 #000000 #FFFFFF;
-      padding: 4px 0;
-      font-weight: bold;
-      color: #000000;
-      font-family: "MS Sans Serif", Arial, sans-serif;
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    .retro-btn:active {
-      border-color: #000000 #FFFFFF #FFFFFF #000000;
-      transform: translate(1px, 1px);
-    }
-
-    /* slider retrô */
-    .retro-range {
-      width: 100%;
-      background: transparent;
-      -webkit-appearance: none;
-      appearance: none;
-      height: 18px;
-      cursor: pointer;
-    }
-
-    .retro-range::-webkit-slider-runnable-track {
-      height: 6px;
-      background: #C0C0C0;
-      border: 2px solid;
-      border-color: #808080 #FFFFFF #FFFFFF #808080;
-    }
-
-    .retro-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 12px;
-      height: 16px;
-      background: #C0C0C0;
-      border: 2px solid;
-      border-color: #FFFFFF #000000 #000000 #FFFFFF;
-      margin-top: -7px;
-    }
-
-    .retro-range::-moz-range-track {
-      height: 6px;
-      background: #C0C0C0;
-      border: 2px solid;
-      border-color: #808080 #FFFFFF #FFFFFF #808080;
-    }
-
-    .retro-range::-moz-range-thumb {
-      width: 12px;
-      height: 16px;
-      background: #C0C0C0;
-      border: 2px solid;
-      border-color: #FFFFFF #000000 #000000 #FFFFFF;
-      border-radius: 0;
-    }
-
-    /* LED LIVE */
-    .live-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #550000;
-      border: 1px solid #FF4444;
-      box-shadow: 0 0 0 rgba(255, 0, 0, 0);
-    }
-
-    .live-on .live-dot {
-      animation: liveblink 1s steps(1, end) infinite;
-    }
-
-    @keyframes liveblink {
-      0%, 49% {
-        background: #FF0000;
-        box-shadow: 0 0 8px rgba(255, 0, 0, 0.8);
-      }
-      50%, 100% {
-        background: #550000;
-        box-shadow: 0 0 0 rgba(255, 0, 0, 0);
-      }
-    }
-
-    .live-off .live-dot {
-      background: #330000;
-      box-shadow: none;
-      opacity: 0.6;
-    }
-
-    /* grade de badges */
-    .badge-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      justify-items: center;
-      align-items: center;
-    }
-
-    .badge-grid img {
-      width: 80px;
-      height: auto;
-      image-rendering: pixelated;
-      display: block;
-      border: 1px solid #222;
-      background: #000;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
 
 <body>
-  <table class="main-container" cellspacing="0" cellpadding="0">
-    <tr>
-      <td colspan="2" style="background-color:#000022;padding:10px;border-bottom:4px solid #C0C0C0;">
-        <table width="100%">
-          <tr>
-            <td width="100">
-              <img src="photos/spinning-planet.gif" width="80" alt="Spinning Planet" loading="lazy">
-            </td>
-            <td align="center">
-              <h1 class="text-3d" style="font-size:32px;margin:0;">MATHASILV's LAB</h1>
-              <p style="color:#00FFFF;font-family:'Courier New',monospace;margin:5px;">EXPLORATION SCIENCE CODE</p>
-            </td>
-            <td width="100" align="right">
-              <img src="photos/satellite.gif" width="80" alt="Satellite" loading="lazy">
-            </td>
-          </tr>
-        </table>
+  <div class="chrome-chassis" id="top">
+    <!-- TOP AQUA / CHROMECORE OS BAR -->
+    <div class="os-titlebar">
+      <div class="os-titlebar-left">
+        <span class="aqua-orbs" aria-hidden="true">
+          <span class="aqua-orb aqua-orb--cyan"></span>
+          <span class="aqua-orb aqua-orb--silver"></span>
+          <span class="aqua-orb aqua-orb--lime"></span>
+        </span>
+        <span class="os-titlebar-label">MATHASILV_LAB // CHROMECORE.OS v2.0</span>
+      </div>
+      <div class="os-titlebar-right">
+        <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="os-clock-pill" id="os-clock">00:00:00</span>
+      </div>
+    </div>
 
-        <div class="marquee-container">
-          <marquee scrollamount="5" scrolldelay="100">
-            WELCOME TO THE ARCHIVES — SITE UPDATED <span id="marquee-date"></span>
-          </marquee>
+    <!-- HEADER HARDWARE DECK -->
+    <header class="deck-header">
+      <div class="header-grid">
+        <div class="porthole-visor" title="Orbital Telemetry">
+          <div class="porthole-visor-inner">
+            <img src="photos/spinning-planet.gif" alt="Spinning Planet" loading="lazy" />
+          </div>
         </div>
-      </td>
-    </tr>
 
-    <tr>
-      <!-- LEFT NAV -->
-      <td valign="top" width="200" style="background-color:#C0C0C0;border-right:2px solid #606060;padding:10px;">
+        <div class="header-brand">
+          <div class="brand-eyebrow">◈ SECTOR 2000 // PERSONAL RESEARCH TERMINAL ◈</div>
+          <div class="wordmark-bezel">
+            <h1 class="chrome-wordmark">MATHASILV's LAB</h1>
+          </div>
+          <div class="brand-subtitle-row">
+            <span class="brand-pill">EXPLORATION • SCIENCE • CODE</span>
+          </div>
+        </div>
+
+        <div class="porthole-visor" title="Satellite Link">
+          <div class="porthole-visor-inner">
+            <img src="photos/satellite.gif" alt="Satellite" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-container">
+        <span class="marquee-tag">DATA BUS</span>
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            WELCOME TO THE ARCHIVES — SITE UPDATED <span id="marquee-date"></span> &nbsp;///&nbsp;
+            Y2K CHROMECORE DECK ONLINE &nbsp;///&nbsp;
+            EXPLORATION • SCIENCE • CODE • RADIO • VISUAL ARCHIVE
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BODY CONSOLE: LEFT SIDEBAR + MAIN DECK -->
+    <div class="deck-body">
+      <aside class="deck-sidebar">
+        <!-- COMMAND NAV -->
         <div id="site-nav"></div>
 
-        <div class="panel-inset" style="background:black;margin-bottom:15px;">
-          <h4 style="color:#FFFF00;margin:0 0 5px 0;border-bottom:1px dashed #666;">LOG ENTRY</h4>
-          <ul style="padding-left:15px;margin:0;font-family:'Courier New',monospace;font-size:10px;" id="log-list">
-            <li>12/26 New layout (no guestbook)</li>
-            <li>12/26 Posts system added</li>
-            <li>12/26 Gallery manifest enabled</li>
-          </ul>
-        </div>
-
-        <div class="panel-inset" style="background:black;margin-bottom:15px;">
-          <h4
-            style="color:#FFFF00;margin:0 0 6px 0;border-bottom:1px dashed #666;display:flex;align-items:center;justify-content:space-between;">
-            <span>SYNTHWAVE RADIO</span>
-
-            <span id="live-indicator" class="live-off" style="display:inline-flex;align-items:center;gap:6px;">
+        <!-- SYNTHWAVE RADIO (WINAMP CHROMECORE DECK) -->
+        <section class="chrome-module radio-deck" aria-label="Synthwave Radio">
+          <div class="module-bar">
+            <h4 class="module-title">SYNTHWAVE RADIO</h4>
+            <span id="live-indicator" class="live-pill live-off">
               <span class="live-dot"></span>
-              <span style="font-family:'Courier New',monospace;font-size:11px;color:#FF4444;">LIVE</span>
+              <span>LIVE</span>
             </span>
-          </h4>
+          </div>
 
-          <div style="color:#00FF00;font-family:'Courier New',monospace;font-size:10px;line-height:1.5;">
-            <div style="margin-bottom:6px;color:#00FFFF;">
-              STATION: <a href="https://nightride.fm" target="_blank" rel="noopener">Nightride.FM</a>
+          <div class="lcd-screen radio-lcd">
+            <div class="radio-lcd-top">
+              <span class="radio-clock" id="rp-time">00:00</span>
+              <span class="radio-badges">
+                <span class="lcd-chip">128K</span>
+                <span class="lcd-chip">44KHZ</span>
+                <span class="lcd-chip" id="rp-fft-chip">FFT</span>
+              </span>
             </div>
 
-            <div id="rp-status" style="margin-bottom:8px;">STATUS: IDLE</div>
-
-            <div style="display:flex;gap:6px;justify-content:space-between;margin-bottom:8px;">
-              <button class="retro-btn" id="rp-play">PLAY</button>
-              <button class="retro-btn" id="rp-pause">PAUSE</button>
-              <button class="retro-btn" id="rp-stop">STOP</button>
+            <div class="spectrum-well" id="rp-spectrum-well" title="Clique para alternar Espectro / Osciloscópio">
+              <canvas id="rp-spectrum" width="220" height="58"></canvas>
+              <span class="spectrum-mode-tag" id="rp-mode-tag">SPEC</span>
             </div>
 
-            <div style="display:flex;align-items:center;gap:8px;">
-              VOL:
-              <input id="rp-vol" class="retro-range" type="range" min="0" max="1" step="0.01" value="0.7" />
-              <span style="margin-left:auto;color:#00FFFF;">STREAM</span>
+            <div class="radio-meta">
+              <span>CH: <a href="https://nightride.fm" target="_blank" rel="noopener">Nightride.FM</a></span>
+              <span>STEREO</span>
             </div>
+            <div id="rp-status">STATUS: IDLE</div>
+          </div>
+
+          <div class="transport-row">
+            <button class="chrome-btn" id="rp-play" type="button">▶ PLAY</button>
+            <button class="chrome-btn" id="rp-pause" type="button">❚❚ PAUSE</button>
+            <button class="chrome-btn" id="rp-stop" type="button">■ STOP</button>
+          </div>
+
+          <div class="vol-row">
+            <span>VOL</span>
+            <input id="rp-vol" class="chrome-range" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume" />
+            <span id="rp-vol-pct">70%</span>
+          </div>
+
+          <div class="radio-footer-row">
+            <span>CLICK LCD: SPEC/WAVE</span>
+            <a href="winamp.html" class="mini-pill-link">WINAMP ↗</a>
           </div>
 
           <audio id="rp-audio" preload="none" crossorigin="anonymous">
-            <source src="https://stream.nightride.fm/nightride.mp3" type="audio/mpeg">
+            <source src="https://stream.nightride.fm/nightride.mp3" type="audio/mpeg" />
           </audio>
-        </div>
+        </section>
 
-        <div class="panel-inset" style="background:black;margin-bottom:15px;">
-          <h4 style="color:#FFFF00;margin:0 0 6px 0;border-bottom:1px dashed #666;">BADGES</h4>
-
-          <div class="badge-grid">
-            <a href="https://github.com" target="_blank" rel="noopener">
-              <img src="badges/github.gif" alt="GitHub">
-            </a>
-            <a href="https://korn.com" target="_blank" rel="noopener">
-              <img src="badges/korncom.gif" alt="korn.com">
-            </a>
-            <a href="#" onclick="return false;">
-              <img src="badges/duvigneaud.gif" alt="duvignaud">
-            </a>
-            <a href="#" onclick="return false;">
-              <img src="badges/besteyes.gif" alt="Best Viewed With Eyes">
-            </a>
-            <a href="#" onclick="return false;">
-              <img src="badges/fingerofgod.gif" alt="Finger of God">
-            </a>
-            <a href="#" onclick="return false;">
-              <img src="badges/akageobutton2.gif" alt="Geocities">
-            </a>
-            <a href="https://www.linux.org" target="_blank" rel="noopener">
-              <img src="badges/linuxnow2.gif" alt="Linux Now">
-            </a>
-            <a href="https://www.noaa.gov" target="_blank" rel="noopener">
-              <img src="badges/noaa.gif" alt="NOAA">
-            </a>
+        <!-- SYSTEM LOG -->
+        <section class="chrome-module" aria-label="Log Entry">
+          <div class="module-bar">
+            <h4 class="module-title">LOG ENTRY</h4>
+            <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
           </div>
-        </div>
+          <div class="lcd-screen">
+            <ul class="log-list" id="log-list">
+              <li>12/26 Chromecore Y2K chassis online</li>
+              <li>12/26 New layout (no guestbook)</li>
+              <li>12/26 Posts system added</li>
+              <li>12/26 Gallery manifest enabled</li>
+            </ul>
+          </div>
+        </section>
 
-        <div class="panel-inset" style="background:black;margin-bottom:15px;text-align:center;">
-          <h4 style="color:#FFFF00;margin:0 0 6px 0;border-bottom:1px dashed #666;">VIEWERS ONLINE</h4>
+        <!-- 88x31 BADGES -->
+        <section class="chrome-module" aria-label="Badges 88x31">
+          <div class="module-bar">
+            <h4 class="module-title">BADGES // 88x31</h4>
+            <span class="aqua-orb aqua-orb--cyan" aria-hidden="true"></span>
+          </div>
+          <div class="lcd-screen">
+            <div class="badge-grid">
+              <a href="https://github.com" target="_blank" rel="noopener">
+                <img src="badges/github.gif" alt="GitHub" />
+              </a>
+              <a href="https://korn.com" target="_blank" rel="noopener">
+                <img src="badges/korncom.gif" alt="korn.com" />
+              </a>
+              <a href="#" onclick="return false;">
+                <img src="badges/duvigneaud.gif" alt="duvignaud" />
+              </a>
+              <a href="#" onclick="return false;">
+                <img src="badges/besteyes.gif" alt="Best Viewed With Eyes" />
+              </a>
+              <a href="#" onclick="return false;">
+                <img src="badges/fingerofgod.gif" alt="Finger of God" />
+              </a>
+              <a href="#" onclick="return false;">
+                <img src="badges/akageobutton2.gif" alt="Geocities" />
+              </a>
+              <a href="https://www.linux.org" target="_blank" rel="noopener">
+                <img src="badges/linuxnow2.gif" alt="Linux Now" />
+              </a>
+              <a href="https://www.noaa.gov" target="_blank" rel="noopener">
+                <img src="badges/noaa.gif" alt="NOAA" />
+              </a>
+            </div>
+          </div>
+        </section>
 
-          <div id="wau-widget" style="display:flex;justify-content:center;"></div>
+        <!-- VIEWERS ONLINE -->
+        <section class="chrome-module" aria-label="Viewers Online">
+          <div class="module-bar">
+            <h4 class="module-title">VIEWERS ONLINE</h4>
+            <span class="aqua-orb aqua-orb--lime" aria-hidden="true"></span>
+          </div>
+          <div class="lcd-screen" style="text-align:center;">
+            <div id="wau-widget" style="display:flex;justify-content:center;"></div>
+            <script id="_wauqn9">
+              var _wau = _wau || [];
+              _wau.push(["dynamic", "qr6wf59vj9", "qn9", "00558cffffff", "small"]);
+            </script>
+            <script async src="https://waust.at/d.js"></script>
+          </div>
+        </section>
 
-          <script id="_wauqn9">
-            var _wau = _wau || [];
-            _wau.push(["dynamic", "qr6wf59vj9", "qn9", "c4302bffffff", "small"]);
-          </script>
+        <!-- NYAN CAT INSIDE TRANSLUCENT BONDI BLUE iMAC G3 MONITOR -->
+        <section class="imac-crt-shell" aria-label="Nyan Cat CRT">
+          <div class="imac-crt-bezel">
+            <div class="imac-crt-screen">
+              <img src="nyan-cat.gif" alt="Nyan Cat" loading="lazy" />
+            </div>
+          </div>
+          <div class="imac-crt-chin">
+            <span>iLAB G3 CRT</span>
+            <span class="aqua-orb aqua-orb--lime" aria-hidden="true"></span>
+          </div>
+        </section>
+      </aside>
 
-          <script async src="https://waust.at/d.js"></script>
-        </div>
-
-        <!-- NYAN CAT (sidebar) -->
-        <div class="panel-inset" style="background:black;margin-bottom:15px;text-align:center;">
-          <img src="nyan-cat.gif" alt="Nyan Cat" loading="lazy"
-            style="width:180px;height:auto;display:block;margin:0 auto;">
-        </div>
-
-      </td>
-
-      <!-- MAIN -->
-      <td valign="top" style="padding:20px;">
-        <div class="panel-outset" style="margin-bottom:20px;">
-          <div style="background:#000044;padding:2px;">
-            <h2 style="background:#000088;color:white;padding:5px;margin:0;border:1px solid #FFF;">LATEST POSTS</h2>
+      <!-- MAIN CONTENT DECK -->
+      <main class="deck-main">
+        <!-- LATEST POSTS MODULE -->
+        <section class="chrome-module" style="margin-bottom:18px;">
+          <div class="module-bar module-bar--bondi">
+            <h2 class="module-title">LATEST POSTS</h2>
+            <span class="aqua-orbs" aria-hidden="true">
+              <span class="aqua-orb aqua-orb--silver"></span>
+              <span class="aqua-orb aqua-orb--cyan"></span>
+            </span>
           </div>
 
-          <div id="latest-posts" style="padding:10px;color:#DDD;">
-            Carregando posts...
+          <div id="latest-posts" style="padding:4px 2px;">
+            <div class="lcd-screen">Carregando posts...</div>
           </div>
 
-          <div style="text-align:center;margin:10px 0;">
-            <a href="projects.html" class="view-all-btn">VIEW ALL POSTS</a>
+          <div style="text-align:center;margin-top:10px;">
+            <a href="projects.html" class="view-all-btn">VIEW ALL POSTS ▸</a>
           </div>
-        </div>
+        </section>
 
-        <div style="text-align:center;margin:5px 0;">
-          <img src="CHDL7ZNF5BU3KO5ZLZSFRVSOM6C5OKIO.gif" width="400" alt="Rainbow bar" loading="lazy">
+        <!-- CLASSIC ANIMATED BANNER IN SMOKED-GLASS VISOR -->
+        <div class="display-visor-strip">
+          <img src="CHDL7ZNF5BU3KO5ZLZSFRVSOM6C5OKIO.gif" width="400" alt="Animated Y2K Banner" loading="lazy" />
         </div>
 
         <hr class="retro" />
 
-        <h2 class="text-3d" id="gallery">VISUAL ARCHIVE</h2>
+        <!-- VISUAL ARCHIVE MODULE -->
+        <section class="chrome-module" id="gallery">
+          <div class="module-bar module-bar--bondi">
+            <h2 class="module-title">VISUAL ARCHIVE</h2>
+            <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
+          </div>
 
-        <div id="gallery-preview" style="text-align:center;">
-          Carregando preview...
-        </div>
+          <div id="gallery-preview" class="photo-grid" style="padding:4px 2px;">
+            <div class="lcd-screen">Carregando preview...</div>
+          </div>
 
-        <div style="text-align:center;margin:15px 0;">
-          <a href="gallery.html" class="view-all-btn">VIEW COMPLETE GALLERY</a>
-        </div>
-      </td>
-    </tr>
+          <div style="text-align:center;margin-top:12px;">
+            <a href="gallery.html" class="view-all-btn">VIEW COMPLETE GALLERY ▸</a>
+          </div>
+        </section>
+      </main>
+    </div>
 
-    <tr>
-      <td colspan="2" align="center"
-        style="background-color:#000000;border-top:4px solid #C0C0C0;padding:10px;color:#666;">
-        <p style="font-size:10px;">
-          COPYRIGHT &copy; 1999-2026 MATHASILV. ALL RIGHTS RESERVED.<br>
-          LAST MODIFIED <span id="last-mod"></span>
-        </p>
-      </td>
-    </tr>
-  </table>
+    <!-- FOOTER CHROME PLATE -->
+    <footer class="deck-footer">
+      <div class="footer-plate">
+        COPYRIGHT &copy; 1999–2026 MATHASILV. ALL RIGHTS RESERVED. &nbsp;|&nbsp;
+        LAST MODIFIED <span id="last-mod"></span>
+      </div>
+    </footer>
+  </div>
 
-  <!-- LIGHTBOX -->
-  <div id="lightbox">
-    <img id="lightbox-img" src="" alt="Lightbox image">
-    <div id="lightbox-info"></div>
-    <div id="lightbox-close">CLOSE WINDOW — ESC / CLIQUE</div>
+  <!-- CHROMECORE WINDOW LIGHTBOX -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de imagem">
+    <div class="lightbox-window">
+      <div class="lightbox-bar">
+        <span>◈ IMAGE VIEWER // VISUAL ARCHIVE</span>
+        <button id="lightbox-close" type="button">CLOSE [ESC]</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="Lightbox image" />
+        <div id="lightbox-info"></div>
+      </div>
+    </div>
   </div>
 
   <script src="assets/site.js"></script>
   <script src="assets/nav.js"></script>
+  <script src="assets/radio.js"></script>
   <script>
-    (function () {
-      "use strict";
-
-      var a = document.getElementById("rp-audio");
-      var playBtn = document.getElementById("rp-play");
-      var pauseBtn = document.getElementById("rp-pause");
-      var stopBtn = document.getElementById("rp-stop");
-      var vol = document.getElementById("rp-vol");
-      var statusEl = document.getElementById("rp-status");
-      var live = document.getElementById("live-indicator");
-
-      function setStatus(s) { statusEl.textContent = "STATUS: " + s; }
-      function setLive(on) {
-        live.classList.toggle("live-on", on);
-        live.classList.toggle("live-off", !on);
-      }
-
-      setLive(false);
-      a.volume = Number(vol.value);
-      vol.addEventListener("input", function () { a.volume = Number(vol.value); });
-
-      playBtn.addEventListener("click", async function () {
-        try {
-          setStatus("CONNECTING...");
-          await a.play();
-        } catch (e) {
-          setStatus("CLICK PLAY AGAIN");
-          setLive(false);
-        }
-      });
-
-      pauseBtn.addEventListener("click", function () { a.pause(); });
-      stopBtn.addEventListener("click", function () {
-        a.pause();
-        a.load();
-        setStatus("STOPPED");
-        setLive(false);
-      });
-
-      a.addEventListener("playing", function () { setStatus("PLAYING"); setLive(true); });
-      a.addEventListener("pause",    function () { setStatus("PAUSED");  setLive(false); });
-      a.addEventListener("waiting",  function () { setStatus("BUFFERING..."); setLive(false); });
-      a.addEventListener("error",    function () { setStatus("ERROR (STREAM)"); setLive(false); });
-    })();
-
     // LATEST POSTS (from posts/posts.json)
     fetch("posts/posts.json")
       .then(function (r) { return r.json(); })
@@ -366,29 +290,31 @@
         var top = sorted.slice(0, 3);
 
         if (!top.length) {
-          root.innerHTML = "<div class='panel-inset'>Nenhum post ainda.</div>";
+          root.innerHTML = "<div class='lcd-screen'>Nenhum post ainda.</div>";
           return;
         }
 
         root.innerHTML = "";
         top.forEach(function (p) {
-          var card = document.createElement("div");
+          var card = document.createElement("article");
           card.className = "project-card";
           var t = Site.esc(p.title || "Sem título");
           var d = Site.esc(p.date || "");
           var e = Site.esc(p.excerpt || "");
           var id = encodeURIComponent(p.id || "");
           card.innerHTML =
-            "<h4>" + t + "</h4>" +
-            '<div style="color:#00FFFF;font-family:\'Courier New\',monospace;font-size:11px;">' + d + "</div>" +
-            '<div style="margin-top:6px;color:#CCCCCC;">' + e + "</div>" +
-            '<div style="margin-top:8px;"><a href="post.html?id=' + id + '">READ</a></div>';
+            '<div class="card-head">' +
+            "  <h4>" + t + "</h4>" +
+            '  <span class="post-date-chip">' + d + "</span>" +
+            "</div>" +
+            '<p class="card-excerpt">' + e + "</p>" +
+            '<div><a class="read-pill" href="post.html?id=' + id + '">READ TRANSMISSION ▸</a></div>';
           root.appendChild(card);
         });
       })
       .catch(function () {
         document.getElementById("latest-posts").innerHTML =
-          "<div class='panel-inset'>Erro: não achei posts/posts.json</div>";
+          "<div class='lcd-screen'>Erro: não achei posts/posts.json</div>";
       });
 
     // GALLERY PREVIEW (from photos/photos.json)
@@ -400,7 +326,7 @@
         var top = list.slice(0, 4);
 
         if (!top.length) {
-          root.innerHTML = "<div class='panel-inset'>Sem fotos ainda.</div>";
+          root.innerHTML = "<div class='lcd-screen'>Sem fotos ainda.</div>";
           return;
         }
 
@@ -409,28 +335,32 @@
           var file = (typeof item === "string") ? item : item.file;
           var caption = (typeof item === "string") ? item : (item.caption || item.file);
 
-          var frame = document.createElement("div");
+          var frame = document.createElement("figure");
           frame.className = "photo-frame";
+          frame.style.margin = "0";
+
+          var viewport = document.createElement("div");
+          viewport.className = "photo-viewport";
 
           var img = document.createElement("img");
           img.loading = "lazy";
           img.src = PHOTO_DIR + file;
-          img.alt = file;
+          img.alt = caption || file;
           img.setAttribute("data-lightbox", caption || file);
 
-          var cap = document.createElement("div");
-          cap.style.fontSize = "9px";
-          cap.style.color = "black";
+          var cap = document.createElement("figcaption");
+          cap.className = "caption";
           cap.textContent = caption || file;
 
-          frame.appendChild(img);
+          viewport.appendChild(img);
+          frame.appendChild(viewport);
           frame.appendChild(cap);
           root.appendChild(frame);
         });
       })
       .catch(function () {
         document.getElementById("gallery-preview").innerHTML =
-          "<div class='panel-inset'>Erro: não achei photos/photos.json</div>";
+          "<div class='lcd-screen'>Erro: não achei photos/photos.json</div>";
       });
   </script>
 </body>

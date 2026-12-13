@@ -5,107 +5,179 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Posts — MATHASILV's LAB</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
 
 <body>
-  <table class="main-container" cellspacing="0" cellpadding="0">
-    <tr>
-      <td colspan="2" style="background-color:#000022;padding:10px;border-bottom:4px solid #C0C0C0;">
-        <table width="100%">
-          <tr>
-            <td width="100">
-              <img src="photos/spinning-planet.gif" width="80" alt="Spinning Planet" loading="lazy">
-            </td>
-            <td align="center">
-              <h1 class="text-3d" style="font-size:32px;margin:0;">MATHASILV's LAB</h1>
-              <p style="color:#00FFFF;font-family:'Courier New',monospace;margin:5px;">POST ARCHIVE</p>
-            </td>
-            <td width="100" align="right">
-              <img src="photos/satellite.gif" width="80" alt="Satellite" loading="lazy">
-            </td>
-          </tr>
-        </table>
+  <div class="chrome-chassis" id="top">
+    <div class="os-titlebar">
+      <div class="os-titlebar-left">
+        <span class="aqua-orbs" aria-hidden="true">
+          <span class="aqua-orb aqua-orb--cyan"></span>
+          <span class="aqua-orb aqua-orb--silver"></span>
+          <span class="aqua-orb aqua-orb--lime"></span>
+        </span>
+        <span class="os-titlebar-label">MATHASILV_LAB // POST_ARCHIVE.DB</span>
+      </div>
+      <div class="os-titlebar-right">
+        <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="os-clock-pill" id="os-clock">00:00:00</span>
+      </div>
+    </div>
 
-        <div class="marquee-container">
-          <marquee scrollamount="5" scrolldelay="100">
-            POSTS DATABASE — SIMPLE BLOG MODE — CLICK TO READ
-          </marquee>
+    <header class="deck-header">
+      <div class="header-grid header-grid--compact">
+        <div class="porthole-visor">
+          <div class="porthole-visor-inner">
+            <img src="photos/spinning-planet.gif" alt="Spinning Planet" loading="lazy" />
+          </div>
         </div>
-      </td>
-    </tr>
 
-    <tr>
-      <!-- LEFT NAV -->
-      <td valign="top" width="200" style="background-color:#C0C0C0;border-right:2px solid #606060;padding:10px;">
+        <div class="header-brand">
+          <div class="wordmark-bezel">
+            <h1 class="chrome-wordmark">MATHASILV's LAB</h1>
+          </div>
+          <div class="brand-subtitle-row">
+            <span class="brand-pill">POST ARCHIVE DATABASE</span>
+          </div>
+        </div>
+
+        <div class="porthole-visor">
+          <div class="porthole-visor-inner">
+            <img src="photos/satellite.gif" alt="Satellite" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-container">
+        <span class="marquee-tag">ARCHIVE</span>
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            POSTS DATABASE — AUTO LOAD VIA posts/posts.json — CLICK ANY TRANSMISSION TO READ
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="deck-body">
+      <aside class="deck-sidebar">
         <div id="site-nav"></div>
-      </td>
 
-      <!-- MAIN -->
-      <td valign="top" style="padding:20px;">
-        <h2 class="text-3d">POSTS</h2>
-        <p style="color:#00FFFF;font-family:'Courier New',monospace;">
-          Lista automática via posts/posts.json
-        </p>
+        <section class="chrome-module">
+          <div class="module-bar">
+            <h4 class="module-title">DB TELEMETRY</h4>
+            <span class="aqua-orb aqua-orb--cyan" aria-hidden="true"></span>
+          </div>
+          <div class="lcd-screen">
+            <ul class="log-list">
+              <li>TOTAL POSTS: <span id="post-count">...</span></li>
+              <li>SOURCE: posts/posts.json</li>
+              <li>STATUS: SYNCED</li>
+            </ul>
+          </div>
+        </section>
+      </aside>
 
-        <hr class="retro" />
+      <main class="deck-main">
+        <section class="chrome-module">
+          <div class="module-bar module-bar--bondi">
+            <h2 class="module-title">ALL POSTS</h2>
+            <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
+          </div>
 
-        <div id="post-list">Carregando...</div>
-      </td>
-    </tr>
+          <div class="archive-filter-bar">
+            <input
+              type="search"
+              id="post-search"
+              class="lcd-input"
+              placeholder="FILTRAR POSTS POR TÍTULO OU PALAVRA-CHAVE..."
+              aria-label="Filtrar posts"
+            />
+          </div>
 
-    <tr>
-      <td colspan="2" align="center"
-        style="background-color:#000000;border-top:4px solid #C0C0C0;padding:10px;color:#666;">
-        <p>
-          <a href="index.html">RETURN TO HOME</a> |
-          <a href="gallery.html">VIEW GALLERY</a> |
-          <a href="mailto:msouza449@gmail.com">CONTACT</a>
-        </p>
-        <p style="font-size:10px;">
-          COPYRIGHT &copy; 1999-2026 MATHASILV. ALL RIGHTS RESERVED.
-        </p>
-      </td>
-    </tr>
-  </table>
+          <div id="post-list">
+            <div class="lcd-screen">Carregando...</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="deck-footer">
+      <div class="footer-links">
+        <a href="index.html" class="mini-pill-link">HOME</a>
+        <a href="gallery.html" class="mini-pill-link">GALLERY</a>
+        <a href="mailto:msouza449@gmail.com" class="mini-pill-link">CONTACT</a>
+      </div>
+      <div class="footer-plate">
+        COPYRIGHT &copy; 1999–2026 MATHASILV. ALL RIGHTS RESERVED.
+      </div>
+    </footer>
+  </div>
 
   <script src="assets/site.js"></script>
   <script src="assets/nav.js"></script>
   <script>
-    fetch("posts/posts.json")
-      .then(function (r) { return r.json(); })
-      .then(function (posts) {
-        var root = document.getElementById("post-list");
-        var sorted = posts.slice().sort(function (a, b) {
-          return (b.date || "").localeCompare(a.date || "");
-        });
+    (function () {
+      var allPosts = [];
+      var root = document.getElementById("post-list");
+      var countEl = document.getElementById("post-count");
+      var searchEl = document.getElementById("post-search");
 
-        if (!sorted.length) {
-          root.innerHTML = "<div class='panel-inset'>Nenhum post ainda.</div>";
+      function render(list) {
+        if (!list.length) {
+          root.innerHTML = "<div class='lcd-screen'>Nenhum post encontrado.</div>";
           return;
         }
-
         root.innerHTML = "";
-        sorted.forEach(function (p) {
-          var box = document.createElement("div");
+        list.forEach(function (p) {
+          var box = document.createElement("article");
           box.className = "post-item";
           var t = Site.esc(p.title || "Sem título");
           var d = Site.esc(p.date || "");
           var e = Site.esc(p.excerpt || "");
           var id = encodeURIComponent(p.id || "");
           box.innerHTML =
-            "<h3>" + t +
-            '  <span style="float:right;color:#00FFFF;font-family:\'Courier New\',monospace;font-size:11px;">' + d + "</span>" +
-            "</h3>" +
-            '<p style="margin:10px 0;color:#CCCCCC;">' + e + "</p>" +
-            '<p style="margin:0;"><a href="post.html?id=' + id + '">LER</a></p>';
+            '<div class="card-head">' +
+            "  <h3>" + t + "</h3>" +
+            '  <span class="post-date-chip">' + d + "</span>" +
+            "</div>" +
+            '<p class="card-excerpt">' + e + "</p>" +
+            '<div><a class="read-pill" href="post.html?id=' + id + '">LER POST ▸</a></div>';
           root.appendChild(box);
         });
-      })
-      .catch(function () {
-        document.getElementById("post-list").innerHTML =
-          "<div class='panel-inset'>Erro: não achei posts/posts.json</div>";
-      });
+      }
+
+      fetch("posts/posts.json")
+        .then(function (r) { return r.json(); })
+        .then(function (posts) {
+          allPosts = posts.slice().sort(function (a, b) {
+            return (b.date || "").localeCompare(a.date || "");
+          });
+          if (countEl) countEl.textContent = String(allPosts.length);
+          render(allPosts);
+        })
+        .catch(function () {
+          root.innerHTML = "<div class='lcd-screen'>Erro: não achei posts/posts.json</div>";
+        });
+
+      if (searchEl) {
+        searchEl.addEventListener("input", function () {
+          var q = searchEl.value.trim().toLowerCase();
+          if (!q) {
+            render(allPosts);
+            return;
+          }
+          var filtered = allPosts.filter(function (p) {
+            return (
+              (p.title || "").toLowerCase().indexOf(q) !== -1 ||
+              (p.excerpt || "").toLowerCase().indexOf(q) !== -1 ||
+              (p.date || "").toLowerCase().indexOf(q) !== -1
+            );
+          });
+          render(filtered);
+        });
+      }
+    })();
   </script>
 </body>
 

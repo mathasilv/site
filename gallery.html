@@ -5,70 +5,126 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Galeria — MATHASILV's LAB</title>
-  <link rel="stylesheet" href="assets/style.css">
-  <style>
-    .photo-grid { text-align: center; }
-    /* na galeria, os thumbs são 200x150; no preview da home, 100x100 */
-    .photo-frame img { width: 200px; height: 150px; }
-  </style>
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
 
 <body>
-  <table class="main-container" cellspacing="0" cellpadding="0">
-    <tr>
-      <td colspan="2" style="background-color:#000022;padding:10px;border-bottom:4px solid #C0C0C0;">
-        <div class="marquee-container">
-          <marquee scrollamount="5" scrolldelay="100">
-            VISUAL ARCHIVE DATABASE — AUTO LOAD FROM photos/photos.json
-          </marquee>
-        </div>
-      </td>
-    </tr>
+  <div class="chrome-chassis" id="top">
+    <div class="os-titlebar">
+      <div class="os-titlebar-left">
+        <span class="aqua-orbs" aria-hidden="true">
+          <span class="aqua-orb aqua-orb--cyan"></span>
+          <span class="aqua-orb aqua-orb--silver"></span>
+          <span class="aqua-orb aqua-orb--lime"></span>
+        </span>
+        <span class="os-titlebar-label">MATHASILV_LAB // VISUAL_ARCHIVE.IMG</span>
+      </div>
+      <div class="os-titlebar-right">
+        <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="os-clock-pill" id="os-clock">00:00:00</span>
+      </div>
+    </div>
 
-    <tr>
-      <!-- LEFT NAV -->
-      <td valign="top" width="200" style="background-color:#C0C0C0;border-right:2px solid #606060;padding:10px;">
+    <header class="deck-header">
+      <div class="header-grid header-grid--compact">
+        <div class="porthole-visor">
+          <div class="porthole-visor-inner">
+            <img src="photos/spinning-planet.gif" alt="Spinning Planet" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="header-brand">
+          <div class="wordmark-bezel">
+            <h1 class="chrome-wordmark">MATHASILV's LAB</h1>
+          </div>
+          <div class="brand-subtitle-row">
+            <span class="brand-pill">VISUAL ARCHIVE</span>
+          </div>
+        </div>
+
+        <div class="porthole-visor">
+          <div class="porthole-visor-inner">
+            <img src="photos/satellite.gif" alt="Satellite" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-container">
+        <span class="marquee-tag">OPTICAL</span>
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            VISUAL ARCHIVE DATABASE — AUTO LOAD FROM photos/photos.json — CLICK ANY CARTRIDGE TO ZOOM
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="deck-body">
+      <aside class="deck-sidebar">
         <div id="site-nav"></div>
-      </td>
 
-      <!-- MAIN -->
-      <td valign="top" style="padding:20px;">
-        <h2 class="text-3d">GALERIA</h2>
+        <section class="chrome-module">
+          <div class="module-bar">
+            <h4 class="module-title">OPTICAL STATUS</h4>
+            <span class="aqua-orb aqua-orb--lime" aria-hidden="true"></span>
+          </div>
+          <div class="lcd-screen">
+            <ul class="log-list">
+              <li>MANIFEST: photos.json</li>
+              <li>LIGHTBOX: READY</li>
+              <li>CLICK IMAGE TO ZOOM</li>
+            </ul>
+          </div>
+        </section>
+      </aside>
 
-        <div class="gallery-stats">
-          IMAGES LOADED: <span id="img-count">0</span>
-        </div>
+      <main class="deck-main">
+        <section class="chrome-module">
+          <div class="module-bar module-bar--bondi">
+            <h2 class="module-title">GALERIA</h2>
+            <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
+          </div>
 
-        <div id="photo-grid" class="photo-grid"></div>
+          <div class="gallery-stats">
+            <span>◈ IMAGES LOADED: <strong id="img-count">0</strong></span>
+            <span>MODE: HI-RES LIGHTBOX</span>
+          </div>
 
-        <hr class="retro" />
+          <div id="photo-grid" class="photo-grid"></div>
 
-        <div style="text-align:center;color:#00ffff;font-family:'Courier New',monospace;">
-          END OF VISUAL ARCHIVE — <a href="#top">SCROLL TO TOP</a>
-        </div>
-      </td>
-    </tr>
+          <hr class="retro" />
 
-    <tr>
-      <td colspan="2" align="center"
-        style="background-color:#000000;border-top:4px solid #C0C0C0;padding:10px;color:#666;">
-        <p>
-          <a href="index.html">HOME</a> |
-          <a href="projects.html">POSTS</a> |
-          <a href="mailto:msouza449@gmail.com">CONTACT</a>
-        </p>
-        <p style="font-size:10px;">
-          COPYRIGHT &copy; 1999-2026 MATHASILV. ALL RIGHTS RESERVED.
-        </p>
-      </td>
-    </tr>
-  </table>
+          <div style="text-align:center;">
+            <a href="#top" class="mini-pill-link">▲ SCROLL TO TOP</a>
+          </div>
+        </section>
+      </main>
+    </div>
 
-  <!-- LIGHTBOX -->
-  <div id="lightbox">
-    <img id="lightbox-img" src="" alt="Lightbox image" />
-    <div id="lightbox-info"></div>
-    <div id="lightbox-close">CLOSE WINDOW — ESC / CLIQUE</div>
+    <footer class="deck-footer">
+      <div class="footer-links">
+        <a href="index.html" class="mini-pill-link">HOME</a>
+        <a href="projects.html" class="mini-pill-link">POSTS</a>
+        <a href="mailto:msouza449@gmail.com" class="mini-pill-link">CONTACT</a>
+      </div>
+      <div class="footer-plate">
+        COPYRIGHT &copy; 1999–2026 MATHASILV. ALL RIGHTS RESERVED.
+      </div>
+    </footer>
+  </div>
+
+  <!-- CHROMECORE WINDOW LIGHTBOX -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de imagem">
+    <div class="lightbox-window">
+      <div class="lightbox-bar">
+        <span>◈ IMAGE VIEWER // VISUAL ARCHIVE</span>
+        <button id="lightbox-close" type="button">CLOSE [ESC]</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="Lightbox image" />
+        <div id="lightbox-info"></div>
+      </div>
+    </div>
   </div>
 
   <script src="assets/site.js"></script>
@@ -85,8 +141,12 @@
           var file = (typeof item === "string") ? item : item.file;
           var caption = (typeof item === "string") ? item : (item.caption || item.file);
 
-          var frame = document.createElement("div");
+          var frame = document.createElement("figure");
           frame.className = "photo-frame";
+          frame.style.margin = "0";
+
+          var viewport = document.createElement("div");
+          viewport.className = "photo-viewport";
 
           var img = document.createElement("img");
           img.loading = "lazy";
@@ -94,11 +154,12 @@
           img.src = PHOTO_DIR + file;
           img.setAttribute("data-lightbox", caption || file);
 
-          var cap = document.createElement("div");
+          var cap = document.createElement("figcaption");
           cap.className = "caption";
           cap.textContent = caption || file;
 
-          frame.appendChild(img);
+          viewport.appendChild(img);
+          frame.appendChild(viewport);
           frame.appendChild(cap);
           grid.appendChild(frame);
         });
@@ -106,7 +167,7 @@
       })
       .catch(function () {
         document.getElementById("photo-grid").innerHTML =
-          "<div class='panel-inset'>Erro: não achei photos/photos.json</div>";
+          "<div class='lcd-screen'>Erro: não achei photos/photos.json</div>";
       });
   </script>
 </body>

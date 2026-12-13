@@ -1,82 +1,81 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WINAMP</title>
+  <title>WINAMP DECK — MATHASILV's LAB</title>
+  <link rel="stylesheet" href="assets/style.css" />
   <style>
-    body {
-      margin: 0;
-      padding: 10px;
-      background: #000;
-      background-image: url("assets/starbg.gif");
-      background-repeat: repeat;
-      font-family: Verdana, Arial, sans-serif;
-      color: #ccc;
+    .winamp-page-wrap {
+      max-width: 480px;
+      margin: 24px auto;
     }
 
-    /* “moldura” simples pra ficar com cara de janela */
-    .winamp-shell {
-      display: inline-block;
-      background: #C0C0C0;
-      border: 2px solid;
-      border-color: #FFFFFF #808080 #808080 #FFFFFF;
-      padding: 6px;
+    .winamp-stage {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
     }
 
-    /* Webamp (Winamp 2) é pensado em ~275x116 no main window clássico */
     #winamp-container {
-      width: 275px;
-    }
-
-    .hint {
-      margin-top: 8px;
-      font-size: 11px;
-      font-family: "Courier New", monospace;
-      color: #00FF00;
-      background: #000;
-      border: 2px solid;
-      border-color: #808080 #FFFFFF #FFFFFF #808080;
-      padding: 6px;
+      min-width: 275px;
+      min-height: 116px;
     }
   </style>
 </head>
+
 <body>
-  <div class="winamp-shell">
-    <div id="winamp-container"></div>
+  <div class="chrome-chassis winamp-page-wrap">
+    <div class="os-titlebar">
+      <div class="os-titlebar-left">
+        <span class="aqua-orbs" aria-hidden="true">
+          <span class="aqua-orb aqua-orb--cyan"></span>
+          <span class="aqua-orb aqua-orb--silver"></span>
+          <span class="aqua-orb aqua-orb--lime"></span>
+        </span>
+        <span class="os-titlebar-label">MATHASILV_LAB // WINAMP_DECK</span>
+      </div>
+      <div class="os-titlebar-right">
+        <span class="os-clock-pill" id="os-clock">00:00:00</span>
+      </div>
+    </div>
+
+    <div class="winamp-stage">
+      <div class="chrome-module" style="width:100%;display:flex;justify-content:center;padding:14px;">
+        <div id="winamp-container"></div>
+      </div>
+
+      <div class="lcd-screen" style="width:100%;font-family:var(--font-mono);font-size:11.5px;">
+        Dica: clique em PLAY para iniciar a rádio Nightride.FM ou arraste arquivos <code>.mp3</code> / skins <code>.wsz</code> diretamente sobre o player!
+      </div>
+
+      <div>
+        <a href="index.html" class="view-all-btn">← VOLTAR PARA O LAB</a>
+      </div>
+    </div>
   </div>
 
-  <div class="hint">
-    Dica: se o som não tocar, clique PLAY (política de autoplay do navegador). 
-  </div>
-
-  <!-- Webamp bundle -->
+  <script src="assets/site.js"></script>
   <script src="https://unpkg.com/webamp@2.2.0/built/webamp.bundle.min.js"></script>
-
   <script>
-    // Playlist: coloque seus arquivos em /music/
-    const tracks = [
-      { url: "music/theme.mp3", defaultName: "Theme" },
-      { url: "music/track2.mp3", defaultName: "Track 2" },
-      { url: "music/track3.mp3", defaultName: "Track 3" },
+    var tracks = [
+      {
+        url: "https://stream.nightride.fm/nightride.mp3",
+        metaData: { artist: "Nightride.FM", title: "Synthwave Radio Stream" }
+      }
     ];
 
-    // Skin: opcional. Se você colocar um .wsz em /skins/, habilita aqui.
-    // skins são arquivos .wsz (zip com bitmaps), estilo Winamp clássico. 
-    const options = {
-      initialTracks: tracks,
-      // initialSkin: { url: "skins/SEU-SKIN.wsz" },
-    };
-
     if (typeof Webamp !== "undefined") {
-      const webamp = new window.Webamp(options);
+      var webamp = new window.Webamp({ initialTracks: tracks });
       webamp.renderWhenReady(document.getElementById("winamp-container"));
     } else {
       document.getElementById("winamp-container").innerHTML =
-        '<div style="padding:20px;color:#FF4444;font-family:Courier New,monospace;">' +
-        'Webamp não carregou. Verifique sua conexão.</div>';
+        '<div class="lcd-screen" style="color:#ff8090;">Webamp não carregou. Verifique sua conexão.</div>';
     }
   </script>
 </body>
-</html>
 
+</html>
