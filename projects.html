@@ -12,56 +12,26 @@
   <div class="lab-shell" id="top">
     <div id="site-header"></div>
 
-    <div class="editorial-grid">
-      <main class="chrome-panel">
-        <div class="panel-header panel-header--accent">
-          <h1 class="panel-title">POST ARCHIVE</h1>
-          <span class="panel-meta" id="archive-count">0 ENTRIES</span>
+    <main class="chrome-panel">
+      <div class="panel-header panel-header--accent">
+        <h1 class="panel-title">POST ARCHIVE</h1>
+        <span class="panel-meta" id="archive-count">0 ENTRIES</span>
+      </div>
+      <div class="panel-body">
+        <div class="filter-toolbar">
+          <input
+            type="search"
+            id="post-search"
+            class="lcd-input"
+            placeholder="BUSCAR POST POR TÍTULO OU ASSUNTO..."
+            aria-label="Buscar posts"
+          />
         </div>
-        <div class="panel-body">
-          <div class="filter-toolbar">
-            <input
-              type="search"
-              id="post-search"
-              class="lcd-input"
-              placeholder="BUSCAR POST POR TÍTULO, TAG OU ASSUNTO..."
-              aria-label="Buscar posts"
-            />
-          </div>
-          <div class="post-feed" id="post-list">
-            <div class="lcd-screen">Carregando...</div>
-          </div>
+        <div class="post-feed" id="post-list">
+          <div class="lcd-screen">Carregando...</div>
         </div>
-      </main>
-
-      <aside class="side-rail">
-        <section class="chrome-panel">
-          <div class="panel-header">
-            <h2 class="panel-title">FILTER BY TAG</h2>
-            <span class="panel-meta">INDEX</span>
-          </div>
-          <div class="panel-body">
-            <div class="tag-row" id="tag-filters"></div>
-          </div>
-        </section>
-
-        <section class="chrome-panel">
-          <div class="panel-header">
-            <h2 class="panel-title">DB TELEMETRY</h2>
-            <span class="panel-meta">JSON</span>
-          </div>
-          <div class="panel-body--metal">
-            <div class="lcd-screen">
-              <ul class="log-list">
-                <li>TOTAL ENTRIES: <span id="stat-total">...</span></li>
-                <li>VISIBLE: <span id="stat-visible">...</span></li>
-                <li>FORMATS: MARKDOWN + HTML</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-      </aside>
-    </div>
+      </div>
+    </main>
 
     <div id="site-footer"></div>
   </div>
@@ -71,44 +41,25 @@
   <script>
     (function () {
       var allPosts = [];
-      var activeTag = "ALL";
       var root = document.getElementById("post-list");
-      var tagBox = document.getElementById("tag-filters");
       var searchEl = document.getElementById("post-search");
       var countEl = document.getElementById("archive-count");
-      var statTotal = document.getElementById("stat-total");
-      var statVisible = document.getElementById("stat-visible");
-
-      function renderTags(tags) {
-        if (!Array.isArray(tags) || !tags.length) return "";
-        return (
-          '<div class="tag-row">' +
-          tags.map(function (tag) {
-            return '<span class="tag-chip">' + Site.esc(tag) + "</span>";
-          }).join("") +
-          "</div>"
-        );
-      }
 
       function applyFilters() {
         var q = (searchEl ? searchEl.value : "").trim().toLowerCase();
         var filtered = allPosts.filter(function (p) {
-          var tags = Array.isArray(p.tags) ? p.tags : [];
-          if (activeTag !== "ALL" && tags.indexOf(activeTag) === -1) return false;
           if (!q) return true;
           return (
             (p.title || "").toLowerCase().indexOf(q) !== -1 ||
             (p.excerpt || "").toLowerCase().indexOf(q) !== -1 ||
-            (p.date || "").toLowerCase().indexOf(q) !== -1 ||
-            tags.join(" ").toLowerCase().indexOf(q) !== -1
+            (p.date || "").toLowerCase().indexOf(q) !== -1
           );
         });
 
-        if (statVisible) statVisible.textContent = String(filtered.length);
         if (countEl) countEl.textContent = filtered.length + " ENTRIES";
 
         if (!filtered.length) {
-          root.innerHTML = "<div class='lcd-screen'>Nenhum post encontrado para esse filtro.</div>";
+          root.innerHTML = "<div class='lcd-screen'>Nenhum post encontrado para essa busca.</div>";
           return;
         }
 
@@ -129,7 +80,6 @@
             "  </div>" +
             '  <p class="entry-excerpt">' + e + "</p>" +
             '  <div class="entry-foot">' +
-            renderTags(p.tags) +
             '    <a class="aqua-btn" href="post.html?id=' + id + '">LER POST ▸</a>' +
             "  </div>" +
             "</div>" +
@@ -140,37 +90,12 @@
         });
       }
 
-      function buildTagFilters() {
-        var counts = {};
-        allPosts.forEach(function (p) {
-          (p.tags || []).forEach(function (tag) {
-            counts[tag] = (counts[tag] || 0) + 1;
-          });
-        });
-        var tags = ["ALL"].concat(Object.keys(counts).sort());
-        tagBox.innerHTML = "";
-        tags.forEach(function (tag) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "tag-chip" + (tag === activeTag ? " is-active" : "");
-          btn.textContent = tag === "ALL" ? "ALL (" + allPosts.length + ")" : tag + " (" + counts[tag] + ")";
-          btn.addEventListener("click", function () {
-            activeTag = tag;
-            buildTagFilters();
-            applyFilters();
-          });
-          tagBox.appendChild(btn);
-        });
-      }
-
       fetch("posts/posts.json")
         .then(function (r) { return r.json(); })
         .then(function (posts) {
           allPosts = posts.slice().sort(function (a, b) {
             return (b.date || "").localeCompare(a.date || "");
           });
-          if (statTotal) statTotal.textContent = String(allPosts.length);
-          buildTagFilters();
           applyFilters();
         })
         .catch(function () {

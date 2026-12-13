@@ -1,47 +1,41 @@
 /* ==========================================================================
-   MATHASILV's LAB — Dark Y2K Chromecore / Metalheart Design System
-   Brushed gunmetal & titanium hardware panels + liquid-chrome highlights +
-   smoked obsidian reading surfaces + glowing cobalt-blue LCD instrumentation.
+   MATHASILV's LAB — 3D Machined-Metal Y2K Chromecore Design System
+   Material physics adapted from:
+     - MMMProd-Org/skeuomorphic-forge (6-layer metal bevels, 10-layer recessed
+       instrument wells, anisotropic brushed grain, countersunk Torx screws)
+     - seangeng/argent (gunmetal liquid-chrome horizon stops & sheen sweep)
+     - Authentic 2003 Mac OS X Panther Aqua Graphite backdrop wallpaper
    ========================================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Michroma&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&display=swap");
 
 :root {
-  /* Deep Obsidian / Dark Studio Backdrop */
-  --studio-hi: #0f1828;
-  --studio-mid: #09101c;
-  --studio-low: #050911;
+  /* Machined Metal / Brushed Gunmetal & Chrome Stops */
+  --metal-hi: #dce4ee;
+  --metal-mid: #7d8999;
+  --metal-body: #3d4654;
+  --metal-crease: #1d222b;
+  --metal-bounce: #535f70;
+  --metal-dark: #10141b;
 
-  /* Brushed Gunmetal & Dark Anodized Chrome */
-  --chrome-hi: #dce9f8;
-  --chrome-light: #43536b;
-  --chrome-mid: #273345;
-  --chrome-base: #1b2433;
-  --chrome-dark: #121926;
-  --chrome-border: #465a75;
-  --chrome-rim: rgba(210, 232, 255, 0.28);
+  /* Recessed Cavity & Text */
+  --well-bg-top: #090d14;
+  --well-bg-bot: #111722;
+  --ink-primary: #eef5fc;
+  --ink-secondary: #c4d3e3;
+  --ink-muted: #8ea2b8;
 
-  /* Smoked Obsidian Editorial Surfaces (high legibility dark mode) */
-  --sheet-bg: #0d1524;
-  --sheet-alt: #131f34;
-  --ink-primary: #e4f0fc;
-  --ink-secondary: #b4c8de;
-  --ink-muted: #7893b2;
+  /* Electric Cobalt / Bondi Blue Glass Accents */
+  --bondi-glow: #75f3ff;
+  --bondi-bright: #22caf7;
+  --bondi-mid: #0082c4;
+  --bondi-deep: #004e85;
 
-  /* Electric Cobalt / Bondi Blue Gel Accents */
-  --bondi-glow: #6ef2ff;
-  --bondi-bright: #20c8f5;
-  --bondi-mid: #0088cc;
-  --bondi-deep: #005894;
-  --bondi-dark: #002e54;
-
-  /* Recessed Cobalt LCD Instrumentation (Radio / Code / Telemetry) */
-  --lcd-top: #020a1a;
-  --lcd-mid: #061838;
-  --lcd-bot: #0a2554;
-  --lcd-text: #daf6ff;
-  --lcd-cyan: #6ef2ff;
-  --lcd-muted: #7da9d4;
+  /* Recessed Cobalt LCD Readouts */
+  --lcd-top: #020918;
+  --lcd-mid: #051633;
+  --lcd-bot: #092452;
+  --lcd-text: #dcf6ff;
   --lcd-green: #58ff9a;
 
   /* Typography */
@@ -50,36 +44,82 @@
   --font-mono: "Share Tech Mono", "Courier New", Courier, monospace;
   --font-body: Verdana, Tahoma, "Segoe UI", Arial, sans-serif;
 
-  /* Radii & Shadows */
-  --radius-lg: 14px;
-  --radius-md: 10px;
-  --radius-sm: 6px;
+  /* Radii */
+  --radius-chassis: 16px;
+  --radius-well: 10px;
+  --radius-card: 11px;
   --radius-pill: 999px;
 
-  --brushed-gunmetal:
+  /* 3-Layer Anisotropic Brushed Gunmetal Housing (skeuomorphic-forge §24.2 + §15.4) */
+  --metal-housing-bg:
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.04) 0px,
-      rgba(255, 255, 255, 0.04) 1px,
-      rgba(0, 0, 0, 0.08) 1px,
-      rgba(0, 0, 0, 0.08) 2px
-    ),
-    linear-gradient(180deg, #324054 0%, #232f40 44%, #192332 52%, #243144 100%);
-
-  --pinstripe-dark:
-    repeating-linear-gradient(
-      0deg,
-      rgba(210, 235, 255, 0.07) 0px,
-      rgba(210, 235, 255, 0.07) 1px,
+      rgba(255, 255, 255, 0.055) 0px,
+      rgba(255, 255, 255, 0.055) 1px,
       transparent 1px,
-      transparent 4px
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.09) 0px,
+      rgba(0, 0, 0, 0.09) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    linear-gradient(
+      165deg,
+      #7c8796 0%,
+      #545e6d 12%,
+      #2b323e 46%,
+      #1b2029 51%,
+      #343d4b 66%,
+      #596576 92%,
+      #3b4452 100%
     );
 
-  --bevel-chrome:
-    inset 0 1px 0 rgba(215, 235, 255, 0.34),
-    inset 1px 0 0 rgba(215, 235, 255, 0.14),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.65),
-    0 12px 30px rgba(0, 0, 0, 0.55);
+  /* Polished Brushed Plate for Extruded 3D Cards (argent gunmetal + forge curvature) */
+  --metal-card-bg:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px,
+      transparent 2.5px
+    ),
+    linear-gradient(
+      180deg,
+      #5d6878 0%,
+      #424c5b 9%,
+      #2a3240 46%,
+      #1d232e 51%,
+      #28303e 72%,
+      #394354 94%,
+      #232a36 100%
+    );
+
+  /* 6-Layer Raised Hardware Chassis Shadow Stack (skeuomorphic-forge §13.3 + §15.3) */
+  --chassis-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.48),
+    inset 1px 0 1px rgba(230, 240, 255, 0.28),
+    inset -1px 0 2px rgba(0, 0, 0, 0.7),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.85),
+    0 2px 4px rgba(0, 0, 0, 0.65),
+    0 6px 14px rgba(0, 0, 0, 0.52),
+    0 16px 32px rgba(0, 0, 0, 0.45),
+    0 28px 54px rgba(0, 0, 0, 0.32);
+
+  /* 10-Layer Deep Recessed Metal Well (skeuomorphic-forge §14.4 — ZONE 0..4) */
+  --deep-well-shadow:
+    inset 0 1px 0 rgba(235, 245, 255, 0.22),
+    inset 0 5px 12px rgba(0, 0, 0, 0.96),
+    inset 0 2px 5px rgba(0, 0, 0, 0.86),
+    inset 0 1px 2px rgba(0, 0, 0, 0.72),
+    inset 4px 0 8px rgba(0, 0, 0, 0.62),
+    inset -4px 0 8px rgba(0, 0, 0, 0.62),
+    inset 0 0 16px rgba(0, 0, 0, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -2px 5px rgba(255, 255, 255, 0.04),
+    0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 *, *::before, *::after {
@@ -91,26 +131,25 @@ html {
 }
 
 /* ==========================================================================
-   DARK CARBON STUDIO & TECHNICAL CYBER GRID BACKDROP
+   AUTHENTIC 2003 WALLPAPER BACKDROP (Mac OS X Panther Aqua Graphite)
    ========================================================================== */
 
 body {
   margin: 0;
-  padding: 22px 16px 40px;
+  padding: 24px 16px 44px;
   min-height: 100vh;
   color: var(--ink-primary);
   font-family: var(--font-body);
   font-size: 12.5px;
   line-height: 1.6;
-  background-color: var(--studio-low);
+  background-color: #10151e;
   background-image:
-    radial-gradient(ellipse 75% 40% at 50% -6%, rgba(32, 180, 245, 0.18) 0%, rgba(16, 66, 128, 0.1) 46%, transparent 78%),
-    radial-gradient(ellipse 55% 40% at 90% 98%, rgba(32, 200, 245, 0.1) 0%, transparent 72%),
-    linear-gradient(rgba(130, 185, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(130, 185, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(180deg, var(--studio-hi) 0%, var(--studio-mid) 50%, var(--studio-low) 100%);
-  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px, 100% 100%;
-  background-attachment: fixed;
+    linear-gradient(180deg, rgba(6, 10, 18, 0.26) 0%, rgba(5, 8, 15, 0.42) 100%),
+    url("bg-panther-graphite.jpg");
+  background-size: cover, cover;
+  background-position: center, center;
+  background-attachment: fixed, fixed;
+  background-repeat: no-repeat;
   overflow-x: hidden;
 }
 
@@ -122,7 +161,7 @@ img {
 a {
   color: var(--bondi-glow);
   text-decoration: none;
-  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: color 0.15s ease, filter 0.15s ease, transform 0.14s ease, box-shadow 0.16s ease;
 }
 
 a:hover {
@@ -137,7 +176,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   PAGE SHELL & SCULPTED DARK CHROME MASTHEAD
+   PAGE SHELL & SCULPTED 3D MACHINED-CHROME MASTHEAD
    ========================================================================== */
 
 .lab-shell {
@@ -146,7 +185,7 @@ h1, h2, h3, h4 {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .lab-masthead {
@@ -155,22 +194,38 @@ h1, h2, h3, h4 {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px 20px;
-  padding: 14px 18px;
-  border-radius: var(--radius-lg);
-  background: var(--brushed-gunmetal);
-  border: 1px solid var(--chrome-border);
-  box-shadow: var(--bevel-chrome);
+  padding: 13px 22px;
+  border-radius: var(--radius-chassis);
+  background: var(--metal-housing-bg);
+  border-top: 2px solid rgba(242, 248, 255, 0.65);
+  border-left: 1.5px solid rgba(215, 228, 245, 0.38);
+  border-right: 1.5px solid rgba(0, 0, 0, 0.82);
+  border-bottom: 2.5px solid rgba(0, 0, 0, 0.92);
+  box-shadow: var(--chassis-shadow);
   position: relative;
 }
 
-.lab-masthead::before {
+/* Machined Torx corner bolts on masthead (skeuomorphic-forge §15.7) */
+.lab-masthead::before,
+.lab-masthead::after {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(125deg, rgba(210, 236, 255, 0.12) 0%, transparent 42%, rgba(32, 200, 245, 0.06) 100%);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #bcc8d6 0%, #5c6775 35%, #232933 75%, #0d1016 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.8),
+    0 1px 2px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(0, 0, 0, 0.55);
   pointer-events: none;
 }
+
+.lab-masthead::before { left: 7px; }
+.lab-masthead::after { right: 7px; }
 
 .brand-lockup {
   display: flex;
@@ -186,7 +241,7 @@ h1, h2, h3, h4 {
   height: 44px;
   flex-shrink: 0;
   display: block;
-  filter: drop-shadow(0 0 10px rgba(32, 200, 245, 0.35));
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.75));
 }
 
 .brand-text {
@@ -195,7 +250,7 @@ h1, h2, h3, h4 {
   gap: 2px;
 }
 
-/* Liquid-chrome metallic wordmark gleaming on dark gunmetal */
+/* True high-contrast liquid-chrome wordmark (argent silver + forge stops) */
 .brand-name {
   margin: 0;
   font-family: var(--font-display);
@@ -205,33 +260,34 @@ h1, h2, h3, h4 {
   background: linear-gradient(
     180deg,
     #ffffff 0%,
-    #e2f3ff 24%,
-    #8fb2d4 47%,
-    #456488 51%,
-    #9ceeff 72%,
-    #ffffff 88%,
-    #8fa6bf 100%
+    #e5edf7 22%,
+    #9aa8ba 46%,
+    #36404f 50%,
+    #a5b6ca 56%,
+    #f0f6fc 82%,
+    #95a3b5 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.7));
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.85));
 }
 
 .brand-sub {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.18em;
-  color: var(--ink-muted);
+  color: #b4c3d4;
   text-transform: uppercase;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
-/* Sculpted Dark Chrome Horizontal Tab Bar */
+/* 3D Extruded Chrome Hardware Nav Pills (skeuomorphic-forge §24.2) */
 .top-nav {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   position: relative;
   z-index: 1;
 }
@@ -241,22 +297,43 @@ h1, h2, h3, h4 {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 14px;
+  padding: 7px 15px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #3c4d66 0%, #263347 48%, #182231 53%, #253348 100%);
-  border: 1px solid #4e6482;
-  color: #dbeaf9 !important;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(
+      180deg,
+      #8e9bad 0%,
+      #5c6778 24%,
+      #313946 48%,
+      #1f2530 52%,
+      #3c4656 76%,
+      #6a778a 100%
+    );
+  border-top: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-left: 1px solid rgba(220, 234, 250, 0.45);
+  border-right: 1px solid rgba(0, 0, 0, 0.85);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.92);
+  color: #edf4fc !important;
   font-family: var(--font-display);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-decoration: none !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.18);
   box-shadow:
-    inset 0 1px 0 rgba(220, 238, 255, 0.35),
-    0 2px 5px rgba(0, 0, 0, 0.45);
+    inset 0 2px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.72),
+    0 2px 4px rgba(0, 0, 0, 0.65),
+    0 5px 10px rgba(0, 0, 0, 0.35);
   overflow: hidden;
-  transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
 .nav-tab::before {
@@ -265,135 +342,204 @@ h1, h2, h3, h4 {
   top: 1px;
   left: 8px;
   right: 8px;
-  height: 42%;
+  height: 44%;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.02) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.02) 100%);
   pointer-events: none;
 }
 
 .nav-tab .tab-idx {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: #88b5dc;
+  color: #a9c7e6;
 }
 
 .nav-tab:hover {
-  background: linear-gradient(180deg, #2b8bc4 0%, #0d5a94 48%, #073f6e 53%, #0f6aa8 100%);
-  border-color: #46d2ff;
-  color: #ffffff !important;
+  filter: brightness(1.12);
+  border-top-color: #ffffff;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 0 14px rgba(32, 200, 245, 0.4);
+    inset 0 2px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.65),
+    0 0 14px rgba(34, 202, 247, 0.45),
+    0 4px 10px rgba(0, 0, 0, 0.55);
 }
 
 .nav-tab.is-active {
-  background: linear-gradient(180deg, #3acff6 0%, #0082bf 48%, #00538a 53%, #0989c7 100%);
-  border-color: #6ef2ff;
+  background: linear-gradient(
+    180deg,
+    #6de2ff 0%,
+    #1da8e0 26%,
+    #006da8 49%,
+    #004a7d 52%,
+    #097cb8 78%,
+    #3bc6f5 100%
+  );
+  border-top-color: #d8fbff;
+  border-bottom-color: #00203d;
   color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 18, 42, 0.95);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 0 16px rgba(32, 200, 245, 0.45);
+    inset 0 2px 2px rgba(255, 255, 255, 0.65),
+    inset 0 -2px 4px rgba(0, 26, 56, 0.75),
+    0 0 16px rgba(34, 202, 247, 0.55),
+    0 3px 8px rgba(0, 0, 0, 0.65);
 }
 
 .nav-tab.is-active .tab-idx {
-  color: #dcfaff;
+  color: #defcff;
 }
 
 .nav-tab:active {
   transform: translateY(1px);
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 /* ==========================================================================
-   DARK CHROME HARDWARE MODULES
+   3D SCULPTED METAL HARDWARE CHASSIS PANELS (THICK BEZEL + DEEP RECESSED BAY)
    ========================================================================== */
 
 .chrome-panel {
-  border-radius: var(--radius-lg);
-  background: var(--brushed-gunmetal);
-  border: 1px solid var(--chrome-border);
-  box-shadow: var(--bevel-chrome);
-  overflow: hidden;
+  position: relative;
+  border-radius: var(--radius-chassis);
+  /* Thick machined outer metal frame surrounding the inner recessed bay */
+  padding: 8px;
+  background: var(--metal-housing-bg);
+  border-top: 2px solid rgba(242, 248, 255, 0.62);
+  border-left: 1.5px solid rgba(215, 228, 245, 0.36);
+  border-right: 1.5px solid rgba(0, 0, 0, 0.85);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.94);
+  box-shadow: var(--chassis-shadow);
   display: flex;
   flex-direction: column;
+  gap: 8px;
 }
 
+/* Bolted brushed-chrome nameplate header strip inside the chassis */
 .panel-header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 8px 14px;
+  padding: 7px 14px;
+  border-radius: 9px;
   background:
-    var(--pinstripe-dark),
-    linear-gradient(180deg, #36465d 0%, #243043 48%, #1a2434 52%, #253347 100%);
-  border-bottom: 1px solid #3f536e;
-  box-shadow: inset 0 1px 0 rgba(220, 238, 255, 0.28);
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.07) 0px,
+      rgba(255, 255, 255, 0.07) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(
+      180deg,
+      #8e9bad 0%,
+      #5b6677 25%,
+      #343d4b 49%,
+      #222833 52%,
+      #394352 78%,
+      #596578 100%
+    );
+  border-top: 1.5px solid rgba(255, 255, 255, 0.68);
+  border-left: 1px solid rgba(225, 236, 250, 0.38);
+  border-right: 1px solid rgba(0, 0, 0, 0.82);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.65),
+    0 2px 5px rgba(0, 0, 0, 0.55);
 }
 
 .panel-header--accent {
   background:
-    var(--pinstripe-dark),
-    linear-gradient(180deg, #167db8 0%, #0a548c 48%, #063d6b 52%, #0d629c 100%);
-  border-bottom: 1px solid #2aaee0;
-  box-shadow: inset 0 1px 0 rgba(160, 238, 255, 0.45);
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.1) 0px,
+      rgba(255, 255, 255, 0.1) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(
+      180deg,
+      #42c5f0 0%,
+      #0c7ab8 26%,
+      #055085 49%,
+      #033963 52%,
+      #095f99 78%,
+      #1a8ecc 100%
+    );
+  border-top-color: rgba(190, 245, 255, 0.82);
+  border-bottom-color: #011f3b;
 }
 
 .panel-title {
   margin: 0;
   font-family: var(--font-pixel);
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: #e4f2ff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-}
-
-.panel-header--accent .panel-title {
-  color: #ffffff;
-  text-shadow: 0 0 8px rgba(110, 242, 255, 0.45), 0 1px 2px rgba(0, 0, 0, 0.85);
+  letter-spacing: 0.14em;
+  color: #f0f6fc;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.92), 0 1px 1px rgba(255, 255, 255, 0.22);
 }
 
 .panel-meta {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  color: #8baad0;
+  color: #c8dcf0;
   letter-spacing: 0.08em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
-.panel-header--accent .panel-meta {
-  color: #b8f3ff;
-}
-
+/* Deeply Recessed Hardware Bay (10-layer well sunk INTO the brushed bezel) */
 .panel-body {
-  padding: 14px;
-  background: var(--sheet-bg);
+  padding: 13px;
+  border-radius: var(--radius-well);
+  background: linear-gradient(180deg, var(--well-bg-top) 0%, var(--well-bg-bot) 100%);
+  box-shadow: var(--deep-well-shadow);
   flex: 1;
 }
 
 .panel-body--metal {
-  padding: 12px;
-  background: linear-gradient(180deg, #1b2535 0%, #131c29 100%);
+  padding: 10px;
+  border-radius: var(--radius-well);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #1b212b 0%, #262e3c 50%, #171c25 100%);
+  box-shadow: var(--deep-well-shadow);
 }
 
-/* Recessed Cobalt-Blue LCD Screen */
+/* Recessed Cobalt-Blue LCD Screen (10-layer instrument well + glass glare) */
 .lcd-screen {
   position: relative;
-  border-radius: var(--radius-md);
+  border-radius: 8px;
   padding: 10px 12px;
   background:
     repeating-linear-gradient(
       0deg,
-      rgba(110, 242, 255, 0.04) 0px,
-      rgba(110, 242, 255, 0.04) 1px,
+      rgba(117, 243, 255, 0.045) 0px,
+      rgba(117, 243, 255, 0.045) 1px,
       transparent 1px,
       transparent 3px
     ),
-    linear-gradient(180deg, var(--lcd-top) 0%, var(--lcd-mid) 54%, var(--lcd-bot) 100%);
-  border: 1px solid #254a78;
+    radial-gradient(ellipse at center, #0c2c63 0%, #051633 64%, #020918 100%);
+  border: 1px solid #1e4270;
   color: var(--lcd-text);
   box-shadow:
-    inset 0 2px 10px rgba(0, 0, 0, 0.92),
-    inset 0 0 18px rgba(0, 168, 232, 0.2),
-    0 1px 0 rgba(190, 225, 255, 0.15);
+    inset 0 1px 0 rgba(210, 244, 255, 0.25),
+    inset 0 4px 10px rgba(0, 0, 0, 0.96),
+    inset 0 2px 4px rgba(0, 0, 0, 0.85),
+    inset 3px 0 6px rgba(0, 0, 0, 0.65),
+    inset -3px 0 6px rgba(0, 0, 0, 0.65),
+    inset 0 0 18px rgba(0, 175, 240, 0.22),
+    inset 0 -1px 0 rgba(145, 232, 255, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.24);
   overflow: hidden;
 }
 
@@ -403,41 +549,55 @@ h1, h2, h3, h4 {
   top: 0;
   left: 0;
   right: 0;
-  height: 26px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 100%);
+  height: 36%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, transparent 100%);
   pointer-events: none;
 }
 
 /* ==========================================================================
-   HOME GRID: TOP FEATURED + RADIO DECK / MAIN FEED + RIGHT K10K RAIL
+   HOME GRID: FEATURED + RADIO DECK / MAIN FEED + RIGHT VISUAL ARCHIVE RAIL
    ========================================================================== */
 
 .hero-deck {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) 316px;
-  gap: 16px;
+  gap: 18px;
   align-items: stretch;
 }
 
 .editorial-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 316px;
-  gap: 16px;
+  gap: 18px;
   align-items: start;
 }
 
 .side-rail {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
+/* Featured Latest Entry Plate (sculpted metal plaque inside hero well) */
 .featured-entry {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(170px, 0.85fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(175px, 0.85fr);
   gap: 16px;
   align-items: center;
   height: 100%;
+  padding: 15px 16px;
+  border-radius: var(--radius-card);
+  background: var(--metal-card-bg);
+  border-top: 2px solid rgba(242, 249, 255, 0.58);
+  border-left: 1.5px solid rgba(215, 230, 248, 0.34);
+  border-right: 1.5px solid rgba(0, 0, 0, 0.82);
+  border-bottom: 2.5px solid rgba(0, 0, 0, 0.92);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.7),
+    0 3px 6px rgba(0, 0, 0, 0.65),
+    0 10px 22px rgba(0, 0, 0, 0.42);
 }
 
 .featured-entry--no-cover {
@@ -447,11 +607,15 @@ h1, h2, h3, h4 {
 .featured-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #030b1b 0%, #09214a 100%);
+  border: 1px solid #264d80;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.25);
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--bondi-glow);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   letter-spacing: 0.08em;
 }
 
@@ -461,22 +625,29 @@ h1, h2, h3, h4 {
   font-size: clamp(16px, 2vw, 20px);
   line-height: 1.28;
   color: #ffffff;
-  text-shadow: 0 0 12px rgba(110, 242, 255, 0.25);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.95), 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 .featured-excerpt {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   color: var(--ink-secondary);
   font-size: 12.5px;
   line-height: 1.6;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.7);
 }
 
+/* Machined Bezel Frame around Cover Photo */
 .featured-cover-frame {
-  padding: 5px;
-  border-radius: var(--radius-md);
-  background: var(--brushed-gunmetal);
-  border: 1px solid #4d6482;
-  box-shadow: inset 0 1px 0 rgba(220, 238, 255, 0.3), 0 6px 18px rgba(0, 0, 0, 0.55);
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--metal-housing-bg);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.62);
+  border-left: 1px solid rgba(220, 232, 248, 0.35);
+  border-right: 1px solid rgba(0, 0, 0, 0.85);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 4px 12px rgba(0, 0, 0, 0.65);
 }
 
 .featured-cover-frame img {
@@ -484,13 +655,14 @@ h1, h2, h3, h4 {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 6px;
-  border: 1px solid #264873;
+  border-radius: 5px;
+  border: 1.5px solid #16263b;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
   cursor: zoom-in;
 }
 
 /* ==========================================================================
-   WINAMP CHROMECORE SYNTHWAVE RADIO MODULE
+   WINAMP CHROMECORE RADIO MODULE
    ========================================================================== */
 
 .radio-lcd {
@@ -509,8 +681,8 @@ h1, h2, h3, h4 {
 .radio-clock {
   font-family: var(--font-pixel);
   font-size: 13px;
-  color: #a9f8ff;
-  text-shadow: 0 0 9px rgba(110, 242, 255, 0.85);
+  color: #b4f8ff;
+  text-shadow: 0 0 10px rgba(117, 243, 255, 0.85);
 }
 
 .radio-badges {
@@ -521,17 +693,17 @@ h1, h2, h3, h4 {
 .lcd-chip {
   padding: 1px 5px;
   border-radius: 3px;
-  background: rgba(110, 242, 255, 0.12);
-  border: 1px solid rgba(110, 242, 255, 0.35);
+  background: rgba(117, 243, 255, 0.12);
+  border: 1px solid rgba(117, 243, 255, 0.36);
   font-family: var(--font-mono);
   font-size: 9.5px;
-  color: #9beeff;
+  color: #a5f2ff;
   line-height: 1.25;
 }
 
 .lcd-chip--active {
-  background: rgba(88, 255, 154, 0.16);
-  border-color: rgba(88, 255, 154, 0.55);
+  background: rgba(88, 255, 154, 0.18);
+  border-color: rgba(88, 255, 154, 0.58);
   color: var(--lcd-green);
 }
 
@@ -540,9 +712,9 @@ h1, h2, h3, h4 {
   width: 100%;
   height: 58px;
   border-radius: 5px;
-  background: linear-gradient(180deg, rgba(1, 7, 19, 0.98) 0%, rgba(4, 19, 46, 0.94) 100%);
+  background: linear-gradient(180deg, #010612 0%, #041534 100%);
   border: 1px solid rgba(72, 165, 235, 0.42);
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.95);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.96);
   margin-bottom: 6px;
   overflow: hidden;
   cursor: pointer;
@@ -560,7 +732,7 @@ h1, h2, h3, h4 {
   right: 5px;
   font-family: var(--font-mono);
   font-size: 8.5px;
-  color: rgba(155, 238, 255, 0.72);
+  color: rgba(165, 242, 255, 0.72);
   pointer-events: none;
 }
 
@@ -570,11 +742,11 @@ h1, h2, h3, h4 {
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 10.5px;
-  color: var(--lcd-muted);
+  color: #8cb8e0;
 }
 
 .radio-meta a {
-  color: #aef7ff;
+  color: #b4f8ff;
 }
 
 #rp-status {
@@ -590,23 +762,25 @@ h1, h2, h3, h4 {
   gap: 5px;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
-  background: rgba(6, 15, 30, 0.9);
-  border: 1px solid #486487;
+  background: linear-gradient(180deg, #070b12 0%, #141b26 100%);
+  border: 1px solid #3c4b61;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.25);
   font-family: var(--font-pixel);
   font-size: 8px;
-  color: #9cb8d6;
+  color: #a8bdd4;
 }
 
 .live-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #3d526c;
+  background: #3d4d63;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
 .live-on {
-  border-color: #20c8f5;
-  color: #b8f9ff;
+  border-color: #22caf7;
+  color: #c2faff;
 }
 
 .live-on .live-dot {
@@ -617,52 +791,74 @@ h1, h2, h3, h4 {
 .transport-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin-bottom: 9px;
+  gap: 7px;
+  margin-bottom: 10px;
 }
 
+/* 3D Sculpted Brushed Chrome Transport Buttons */
 .chrome-btn {
   appearance: none;
   border-radius: var(--radius-pill);
   padding: 6px 8px;
-  background: linear-gradient(180deg, #42536c 0%, #283548 48%, #192333 52%, #2a394f 100%);
-  border: 1px solid #556c8a;
-  color: #e2effc;
+  background: linear-gradient(
+    180deg,
+    #8d9aaf 0%,
+    #586375 26%,
+    #2e3643 49%,
+    #1e242f 52%,
+    #3a4454 78%,
+    #667387 100%
+  );
+  border-top: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-left: 1px solid rgba(220, 232, 248, 0.42);
+  border-right: 1px solid rgba(0, 0, 0, 0.85);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.92);
+  color: #eef5fc;
   font-family: var(--font-pixel);
   font-size: 8.5px;
   cursor: pointer;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
-  box-shadow: inset 0 1px 0 rgba(220, 238, 255, 0.35), 0 2px 5px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.92);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.7),
+    0 2px 5px rgba(0, 0, 0, 0.65);
   transition: all 0.12s ease;
 }
 
 .chrome-btn:hover {
-  background: linear-gradient(180deg, #2b9ad4 0%, #0c639e 48%, #074473 52%, #0f72b0 100%);
-  border-color: #5eeeff;
-  color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 10px rgba(32, 200, 245, 0.4);
+  filter: brightness(1.14);
+  border-top-color: #ffffff;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    0 0 10px rgba(34, 202, 247, 0.42),
+    0 3px 6px rgba(0, 0, 0, 0.65);
 }
 
 .chrome-btn:active,
 .chrome-btn.is-pressed {
   transform: translateY(1px);
-  background: linear-gradient(180deg, #005d94 0%, #008ccf 60%, #3acff6 100%);
-  border-color: #6ef2ff;
+  background: linear-gradient(180deg, #004e85 0%, #007ec0 55%, #37cbf4 100%);
+  border-top-color: #9bf3ff;
   color: #ffffff;
+  box-shadow: inset 0 2px 6px rgba(0, 18, 40, 0.85);
 }
 
+/* Recessed Gorge Channel for Volume Slider (skeuomorphic-forge §14.6) */
 .vol-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 9px;
+  padding: 5px 10px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #101928 0%, #1c293d 100%);
-  border: 1px solid #3c5270;
-  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(210, 232, 255, 0.14);
+  background: linear-gradient(180deg, #0a0e16 0%, #151c28 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 3px 6px rgba(0, 0, 0, 0.92),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.22);
   font-family: var(--font-pixel);
   font-size: 8.5px;
-  color: #a7c6e6;
+  color: #b5cbe0;
 }
 
 .chrome-range {
@@ -676,82 +872,114 @@ h1, h2, h3, h4 {
 }
 
 .chrome-range::-webkit-slider-runnable-track {
-  height: 6px;
+  height: 7px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #020a18 0%, #0a3166 100%);
-  border: 1px solid #2b5080;
+  background: linear-gradient(180deg, #020814 0%, #0b336b 100%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .chrome-range::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 20px;
-  height: 12px;
+  width: 22px;
+  height: 13px;
   border-radius: var(--radius-pill);
-  margin-top: -4px;
-  background: linear-gradient(180deg, #f4f9ff 0%, #aebfd4 48%, #5e7491 54%, #cddced 100%);
-  border: 1px solid #223348;
-  box-shadow: 0 0 6px rgba(110, 242, 255, 0.4), 0 1px 3px rgba(0, 0, 0, 0.7);
+  margin-top: -3px;
+  background: linear-gradient(180deg, #ffffff 0%, #c6d2e0 44%, #6a788c 51%, #b2c0d1 82%, #eef4fb 100%);
+  border: 1px solid #161d28;
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 5px rgba(0, 0, 0, 0.85);
 }
 
 .chrome-range::-moz-range-track {
-  height: 6px;
+  height: 7px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #020a18 0%, #0a3166 100%);
-  border: 1px solid #2b5080;
+  background: linear-gradient(180deg, #020814 0%, #0b336b 100%);
 }
 
 .chrome-range::-moz-range-thumb {
-  width: 20px;
-  height: 12px;
+  width: 22px;
+  height: 13px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #f4f9ff 0%, #aebfd4 48%, #5e7491 54%, #cddced 100%);
-  border: 1px solid #223348;
+  background: linear-gradient(180deg, #ffffff 0%, #c6d2e0 44%, #6a788c 51%, #b2c0d1 82%, #eef4fb 100%);
+  border: 1px solid #161d28;
 }
 
 .radio-footer-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 8px;
+  margin-top: 9px;
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--ink-muted);
+  color: #a6b9ce;
 }
 
 /* ==========================================================================
-   POST FEED CARDS & TAG PILLS (DARK SMOKED GLASS + CHROME HAIRLINES)
+   3D EXTRUDED METALLIC POST CARDS (NOT FLAT — REAL BEVEL + ARGENT SHEEN!)
    ========================================================================== */
 
 .post-feed {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 13px;
 }
 
 .entry-card {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(180deg, #142034 0%, #0e1727 100%);
-  border: 1px solid #2d415c;
-  box-shadow: inset 0 1px 0 rgba(195, 224, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.35);
-  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  gap: 14px;
+  padding: 15px 17px;
+  border-radius: var(--radius-card);
+  /* Sculpted convex brushed-gunmetal 3D plate */
+  background: var(--metal-card-bg);
+  border-top: 2px solid rgba(242, 249, 255, 0.62);
+  border-left: 1.5px solid rgba(210, 226, 245, 0.36);
+  border-right: 1.5px solid rgba(0, 0, 0, 0.84);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.94);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.36),
+    inset 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.72),
+    0 2px 4px rgba(0, 0, 0, 0.72),
+    0 6px 14px rgba(0, 0, 0, 0.48),
+    0 14px 26px rgba(0, 0, 0, 0.3);
+  transition: transform 0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Argent diagonal liquid-chrome specular sheen sweep on hover (seangeng/argent) */
+.entry-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 34%, rgba(255, 255, 255, 0.22) 50%, transparent 66%);
+  background-size: 260% 100%;
+  background-position: -70% 0;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: background-position 0.65s ease, opacity 0.28s ease;
+}
+
+.entry-card:hover::after {
+  background-position: 170% 0;
+  opacity: 1;
 }
 
 .entry-card--has-thumb {
-  grid-template-columns: minmax(0, 1fr) 136px;
+  grid-template-columns: minmax(0, 1fr) 144px;
   align-items: center;
 }
 
 .entry-card:hover {
-  transform: translateY(-1px);
-  border-color: var(--bondi-bright);
+  transform: translateY(-2px);
+  border-top-color: #ffffff;
   box-shadow:
-    inset 0 1px 0 rgba(210, 238, 255, 0.22),
-    0 0 16px rgba(32, 200, 245, 0.2),
-    0 6px 18px rgba(0, 0, 0, 0.45);
+    inset 0 2px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.68),
+    0 0 18px rgba(34, 202, 247, 0.24),
+    0 4px 8px rgba(0, 0, 0, 0.75),
+    0 12px 24px rgba(0, 0, 0, 0.52);
 }
 
 .entry-head {
@@ -760,7 +988,10 @@ h1, h2, h3, h4 {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .entry-title {
@@ -768,7 +999,8 @@ h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-size: 13.5px;
   line-height: 1.3;
-  color: #f0f7ff;
+  color: #f4f9ff;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.92), 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
 .entry-title a {
@@ -779,13 +1011,15 @@ h1, h2, h3, h4 {
   color: var(--bondi-glow);
 }
 
+/* Deep recessed date readout sunk into the metal card */
 .date-badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 9px;
+  padding: 2px 10px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #041126 0%, #09234d 100%);
-  border: 1px solid #2b5488;
+  background: linear-gradient(180deg, #030b1b 0%, #09214a 100%);
+  border: 1px solid #254c7e;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.92), 0 1px 0 rgba(255, 255, 255, 0.25);
   color: var(--bondi-glow);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -793,26 +1027,31 @@ h1, h2, h3, h4 {
 }
 
 .entry-excerpt {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   color: var(--ink-secondary);
   font-size: 12.5px;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.65);
 }
 
 .entry-foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   flex-wrap: wrap;
   gap: 8px;
 }
 
+/* Recessed metallic bezel around card thumbnail */
 .entry-thumb {
   display: block;
-  padding: 4px;
-  border-radius: 8px;
-  background: var(--brushed-gunmetal);
-  border: 1px solid #485f7d;
-  box-shadow: inset 0 1px 0 rgba(210, 232, 255, 0.25);
+  padding: 5px;
+  border-radius: 9px;
+  background: linear-gradient(160deg, #748091 0%, #394250 48%, #1e242e 100%);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.62);
+  border-left: 1px solid rgba(220, 232, 248, 0.35);
+  border-right: 1px solid rgba(0, 0, 0, 0.85);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 10px rgba(0, 0, 0, 0.65);
 }
 
 .entry-thumb img {
@@ -821,57 +1060,31 @@ h1, h2, h3, h4 {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 4px;
+  border: 1px solid #121c2b;
 }
 
-.tag-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.tag-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #1d2c44 0%, #142034 100%);
-  border: 1px solid #395172;
-  color: #a9c9e8;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  text-transform: uppercase;
-  cursor: default;
-}
-
-button.tag-chip {
-  cursor: pointer;
-  transition: all 0.12s ease;
-}
-
-button.tag-chip:hover {
-  border-color: var(--bondi-bright);
-  color: #ffffff;
-}
-
-button.tag-chip.is-active {
-  background: linear-gradient(180deg, #3acff6 0%, #0074ad 100%);
-  border-color: #6ef2ff;
-  color: #ffffff;
-  box-shadow: 0 0 10px rgba(32, 200, 245, 0.35);
-}
-
-/* Glossy Electric-Cobalt Aqua Action Pills */
+/* Glossy 3D Bondi Blue Gel CTA Buttons */
 .aqua-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 6px 15px;
+  padding: 6px 16px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #37cbf4 0%, #0082bf 47%, #00548c 53%, #0b8ac7 100%);
-  border: 1px solid #56dfff;
+  background: linear-gradient(
+    180deg,
+    #70e5ff 0%,
+    #1da8e0 26%,
+    #006ca6 49%,
+    #00477a 52%,
+    #0a7cb8 80%,
+    #40c9f5 100%
+  );
+  border-top: 1.5px solid #d4faff;
+  border-left: 1px solid #6be4ff;
+  border-right: 1px solid #002342;
+  border-bottom: 2px solid #001c36;
   color: #ffffff !important;
   font-family: var(--font-pixel);
   font-size: 9px;
@@ -879,8 +1092,10 @@ button.tag-chip.is-active {
   text-decoration: none !important;
   text-shadow: 0 1px 2px rgba(0, 16, 38, 0.95);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 2px 10px rgba(0, 140, 215, 0.32);
+    inset 0 2px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -2px 3px rgba(0, 22, 48, 0.72),
+    0 3px 8px rgba(0, 0, 0, 0.65),
+    0 0 12px rgba(34, 202, 247, 0.3);
   overflow: hidden;
   transition: transform 0.12s ease, filter 0.14s ease, box-shadow 0.14s ease;
 }
@@ -893,17 +1108,21 @@ button.tag-chip.is-active {
   right: 9px;
   height: 44%;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.03) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.03) 100%);
   pointer-events: none;
 }
 
 .aqua-btn:hover {
   filter: brightness(1.1);
-  box-shadow: inset 0 1px 0 #ffffff, 0 0 16px rgba(32, 200, 245, 0.6);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.8),
+    0 0 18px rgba(34, 202, 247, 0.65),
+    0 4px 10px rgba(0, 0, 0, 0.7);
 }
 
 .aqua-btn:active {
   transform: translateY(1px);
+  box-shadow: inset 0 3px 6px rgba(0, 18, 42, 0.85);
 }
 
 .silver-btn {
@@ -912,24 +1131,27 @@ button.tag-chip.is-active {
   gap: 5px;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #3d4e66 0%, #263347 50%, #1c2636 100%);
-  border: 1px solid #526886;
-  color: #dcebf9 !important;
+  background: linear-gradient(180deg, #8b98ac 0%, #566273 28%, #2e3644 50%, #202632 53%, #404b5d 84%, #68758a 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.72);
+  border-left: 1px solid rgba(220, 232, 248, 0.38);
+  border-right: 1px solid rgba(0, 0, 0, 0.85);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.92);
+  color: #eef5fc !important;
   font-family: var(--font-pixel);
   font-size: 8.5px;
   text-decoration: none !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-  box-shadow: inset 0 1px 0 rgba(220, 238, 255, 0.28), 0 2px 4px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.92);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.38), 0 2px 5px rgba(0, 0, 0, 0.6);
 }
 
 .silver-btn:hover {
-  background: linear-gradient(180deg, #278ac4 0%, #0c5891 50%, #08406e 100%);
-  border-color: #5eeeff;
+  filter: brightness(1.15);
+  border-top-color: #ffffff;
   color: #ffffff !important;
 }
 
 /* ==========================================================================
-   SIDEBAR SPEC DOSSIER, MINI GALLERY CONTACT SHEET & LOG
+   SYSTEM LOG & SPEC TABLE
    ========================================================================== */
 
 .spec-table {
@@ -940,7 +1162,7 @@ button.tag-chip.is-active {
 }
 
 .spec-table tr {
-  border-bottom: 1px dashed rgba(120, 165, 220, 0.2);
+  border-bottom: 1px dashed rgba(130, 170, 220, 0.2);
 }
 
 .spec-table tr:last-child {
@@ -966,14 +1188,14 @@ button.tag-chip.is-active {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 11px;
-  line-height: 1.55;
+  line-height: 1.58;
 }
 
 .log-list li {
   position: relative;
   padding: 3px 0 3px 13px;
-  border-bottom: 1px dashed rgba(110, 242, 255, 0.16);
-  color: #cdeeff;
+  border-bottom: 1px dashed rgba(117, 243, 255, 0.16);
+  color: #d2f2ff;
 }
 
 .log-list li:last-child {
@@ -988,13 +1210,13 @@ button.tag-chip.is-active {
 }
 
 /* ==========================================================================
-   GALLERY CONTACT SHEET & PHOTO CARTRIDGE FRAMES
+   3D METALLIC PHOTO CARTRIDGE FRAMES (GALLERY & MINI CONTACT SHEET)
    ========================================================================== */
 
 .photo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 15px;
 }
 
 .photo-grid--mini {
@@ -1006,18 +1228,28 @@ button.tag-chip.is-active {
   margin: 0;
   display: flex;
   flex-direction: column;
-  padding: 6px;
-  border-radius: var(--radius-md);
-  background: var(--brushed-gunmetal);
-  border: 1px solid #49607d;
-  box-shadow: inset 0 1px 0 rgba(215, 235, 255, 0.28), 0 5px 14px rgba(0, 0, 0, 0.45);
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  padding: 7px;
+  border-radius: 11px;
+  background: var(--metal-card-bg);
+  border-top: 2px solid rgba(242, 249, 255, 0.62);
+  border-left: 1.5px solid rgba(215, 230, 248, 0.35);
+  border-right: 1.5px solid rgba(0, 0, 0, 0.85);
+  border-bottom: 2.5px solid rgba(0, 0, 0, 0.94);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.72),
+    0 4px 10px rgba(0, 0, 0, 0.65),
+    0 10px 20px rgba(0, 0, 0, 0.38);
+  transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .photo-frame:hover {
-  transform: translateY(-2px);
-  border-color: var(--bondi-bright);
-  box-shadow: inset 0 1px 0 rgba(220, 240, 255, 0.35), 0 0 18px rgba(32, 200, 245, 0.32);
+  transform: translateY(-3px);
+  border-top-color: #ffffff;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.55),
+    0 0 18px rgba(34, 202, 247, 0.34),
+    0 8px 20px rgba(0, 0, 0, 0.72);
 }
 
 .photo-viewport {
@@ -1025,7 +1257,8 @@ button.tag-chip.is-active {
   border-radius: 6px;
   overflow: hidden;
   background: #030a18;
-  border: 1px solid #264873;
+  border: 1.5px solid #1a2c44;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .photo-frame img {
@@ -1050,11 +1283,12 @@ button.tag-chip.is-active {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  margin-top: 6px;
-  padding: 4px 7px;
+  margin-top: 7px;
+  padding: 4px 8px;
   border-radius: 5px;
-  background: linear-gradient(180deg, #041024 0%, #09214a 100%);
-  border: 1px solid #244875;
+  background: linear-gradient(180deg, #030b1b 0%, #09214a 100%);
+  border: 1px solid #244a7a;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.22);
   color: #c2f4ff;
   font-family: var(--font-mono);
   font-size: 10.5px;
@@ -1066,15 +1300,7 @@ button.tag-chip.is-active {
   white-space: nowrap;
 }
 
-.photo-tag-mini {
-  flex-shrink: 0;
-  font-size: 9px;
-  color: var(--bondi-glow);
-  opacity: 0.85;
-  text-transform: uppercase;
-}
-
-/* Filter bar (projects & gallery) */
+/* Search Input in Recessed Gorge */
 .filter-toolbar {
   display: flex;
   align-items: center;
@@ -1087,35 +1313,40 @@ button.tag-chip.is-active {
 .lcd-input {
   flex: 1;
   min-width: 200px;
-  padding: 8px 14px;
+  padding: 9px 15px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #030c1d 0%, #081e42 100%);
-  border: 1px solid #2e5585;
+  background: linear-gradient(180deg, #030a18 0%, #081e42 100%);
+  border: 1px solid #2a4f80;
   color: #e4f8ff;
   font-family: var(--font-mono);
   font-size: 12px;
   outline: none;
-  box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(190, 224, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(210, 240, 255, 0.2),
+    inset 0 3px 8px rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .lcd-input::placeholder {
-  color: #6b93be;
+  color: #7098c4;
 }
 
 .lcd-input:focus {
   border-color: var(--bondi-bright);
-  box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.9), 0 0 12px rgba(32, 200, 245, 0.4);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.95),
+    0 0 14px rgba(34, 202, 247, 0.45);
 }
 
 /* ==========================================================================
-   POST READER (#post-root) — SMOKED OBSIDIAN READING SHEET + COBALT LCD CODE
-   Handles both new Markdown posts and all 9 existing legacy HTML posts.
+   POST READER (#post-root) — RECESSED DARK TERMINAL + COBALT LCD CODE
    ========================================================================== */
 
 #post-root {
-  color: #d2e4f7;
+  color: #d5e4f5;
   font-size: 13.5px;
   line-height: 1.72;
+  padding: 6px 4px;
 }
 
 #post-root h1,
@@ -1124,7 +1355,7 @@ button.tag-chip.is-active {
   font-family: var(--font-display);
   font-size: clamp(18px, 2.4vw, 23px);
   color: #ffffff !important;
-  text-shadow: 0 0 12px rgba(110, 242, 255, 0.35) !important;
+  text-shadow: 0 0 12px rgba(117, 243, 255, 0.3), 0 2px 3px rgba(0, 0, 0, 0.85) !important;
   margin: 0 0 8px;
 }
 
@@ -1134,7 +1365,7 @@ button.tag-chip.is-active {
   color: var(--bondi-glow);
   margin: 24px 0 9px;
   padding-bottom: 5px;
-  border-bottom: 1px solid rgba(110, 242, 255, 0.24);
+  border-bottom: 1px solid rgba(117, 243, 255, 0.24);
 }
 
 #post-root p {
@@ -1146,9 +1377,10 @@ button.tag-chip.is-active {
   display: inline-block;
   padding: 5px 12px;
   margin: 0 0 14px !important;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(180deg, #041026 0%, #09234d 100%);
-  border: 1px solid #2b5488;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #030b1b 0%, #09214a 100%);
+  border: 1px solid #264d80;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.2);
   color: var(--bondi-glow) !important;
   font-family: var(--font-mono) !important;
   font-size: 11.5px;
@@ -1159,7 +1391,7 @@ button.tag-chip.is-active {
   border: 0;
   height: 2px;
   margin: 16px 0 20px;
-  background: linear-gradient(90deg, var(--bondi-bright) 0%, #3a5b82 55%, transparent 100%);
+  background: linear-gradient(90deg, var(--bondi-bright) 0%, #4b617d 55%, transparent 100%);
 }
 
 #post-root strong {
@@ -1180,23 +1412,23 @@ button.tag-chip.is-active {
   margin: 14px 0;
   padding: 10px 14px;
   border-left: 3px solid var(--bondi-bright);
-  background: var(--sheet-alt);
+  background: rgba(255, 255, 255, 0.04);
   border-radius: 0 8px 8px 0;
-  color: #c2daf2;
+  color: #c4daf2;
 }
 
 #post-root img {
   border-radius: 8px;
-  border: 1.5px solid #476891 !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  border: 2px solid #59697f !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.72);
   cursor: zoom-in;
 }
 
 #post-root code {
   font-family: var(--font-mono);
-  background: rgba(32, 200, 245, 0.14);
-  border: 1px solid rgba(110, 242, 255, 0.3);
-  color: #9bf3ff;
+  background: rgba(34, 202, 247, 0.14);
+  border: 1px solid rgba(117, 243, 255, 0.3);
+  color: #9ff4ff;
   padding: 1px 6px;
   border-radius: 4px;
   font-size: 12px;
@@ -1204,14 +1436,14 @@ button.tag-chip.is-active {
 
 #post-root pre {
   background: linear-gradient(180deg, var(--lcd-top) 0%, var(--lcd-bot) 100%) !important;
-  border: 1px solid #2b5385 !important;
-  border-radius: var(--radius-md);
+  border: 1px solid #264f82 !important;
+  border-radius: 9px;
   padding: 13px 15px !important;
-  color: #98f3ff !important;
+  color: #9cf3ff !important;
   font-family: var(--font-mono) !important;
   font-size: 12px !important;
   overflow-x: auto;
-  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.9);
+  box-shadow: var(--deep-well-shadow);
 }
 
 #post-root pre code {
@@ -1229,14 +1461,14 @@ button.tag-chip.is-active {
   font-size: 12px !important;
   color: #cbf5ff !important;
   background: linear-gradient(180deg, var(--lcd-top) 0%, var(--lcd-mid) 100%);
-  border: 1px solid #2b5385;
-  border-radius: var(--radius-md);
+  border: 1px solid #264f82;
+  border-radius: 9px;
   overflow: hidden;
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.85);
+  box-shadow: var(--deep-well-shadow);
 }
 
 #post-root tr {
-  border-bottom: 1px dashed rgba(110, 242, 255, 0.2) !important;
+  border-bottom: 1px dashed rgba(117, 243, 255, 0.2) !important;
 }
 
 #post-root th,
@@ -1255,14 +1487,15 @@ button.tag-chip.is-active {
   align-items: center;
   padding: 8px 18px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #37cbf4 0%, #0082bf 47%, #00548c 53%, #0b8ac7 100%);
-  border: 1px solid #56dfff;
+  background: linear-gradient(180deg, #70e5ff 0%, #1da8e0 26%, #006ca6 49%, #00477a 52%, #0a7cb8 80%, #40c9f5 100%);
+  border-top: 1.5px solid #d4faff;
+  border-bottom: 2px solid #001c36;
   color: #ffffff !important;
   font-family: var(--font-pixel);
   font-size: 9px;
   letter-spacing: 0.06em;
   text-shadow: 0 1px 2px rgba(0, 16, 38, 0.95);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 12px rgba(0, 140, 215, 0.35);
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.65), 0 4px 12px rgba(0, 0, 0, 0.65);
 }
 
 #post-root a[href*="github.com"]:hover {
@@ -1271,7 +1504,7 @@ button.tag-chip.is-active {
 }
 
 /* ==========================================================================
-   MINIMAL DARK CHROME FOOTER
+   3D MACHINED-CHROME FOOTER BAR
    ========================================================================== */
 
 .lab-footer {
@@ -1281,13 +1514,17 @@ button.tag-chip.is-active {
   flex-wrap: wrap;
   gap: 10px;
   padding: 11px 18px;
-  border-radius: var(--radius-lg);
-  background: var(--brushed-gunmetal);
-  border: 1px solid var(--chrome-border);
-  box-shadow: var(--bevel-chrome);
+  border-radius: var(--radius-chassis);
+  background: var(--metal-housing-bg);
+  border-top: 2px solid rgba(242, 248, 255, 0.58);
+  border-left: 1.5px solid rgba(215, 228, 245, 0.34);
+  border-right: 1.5px solid rgba(0, 0, 0, 0.84);
+  border-bottom: 2.5px solid rgba(0, 0, 0, 0.92);
+  box-shadow: var(--chassis-shadow);
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--ink-muted);
+  color: #c2d1e2;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.9);
 }
 
 .footer-links {
@@ -1298,7 +1535,7 @@ button.tag-chip.is-active {
 }
 
 /* ==========================================================================
-   DARK CHROMECORE WINDOW LIGHTBOX WITH PREV / NEXT NAVIGATION
+   3D CHROMECORE LIGHTBOX WINDOW
    ========================================================================== */
 
 #lightbox {
@@ -1306,7 +1543,7 @@ button.tag-chip.is-active {
   position: fixed;
   inset: 0;
   padding: 18px;
-  background: rgba(2, 6, 14, 0.88);
+  background: rgba(2, 5, 12, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   z-index: 9999;
@@ -1319,10 +1556,13 @@ button.tag-chip.is-active {
   max-height: 92vh;
   display: flex;
   flex-direction: column;
-  border-radius: var(--radius-lg);
-  background: var(--brushed-gunmetal);
-  border: 1px solid #4e698c;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 28px rgba(32, 200, 245, 0.2), var(--bevel-chrome);
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--radius-chassis);
+  background: var(--metal-housing-bg);
+  border-top: 2px solid rgba(242, 248, 255, 0.68);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.95);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.9), var(--chassis-shadow);
   overflow: hidden;
 }
 
@@ -1331,9 +1571,11 @@ button.tag-chip.is-active {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 8px 14px;
-  background: linear-gradient(180deg, #167db8 0%, #0a548c 48%, #063d6b 52%, #0d629c 100%);
-  border-bottom: 1px solid #2aaee0;
+  padding: 7px 14px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #42c5f0 0%, #0c7ab8 26%, #055085 49%, #033963 52%, #095f99 78%, #1a8ecc 100%);
+  border-top: 1.5px solid rgba(190, 245, 255, 0.82);
+  border-bottom: 2px solid #011f3b;
   color: #ffffff;
   font-family: var(--font-pixel);
   font-size: 9.5px;
@@ -1348,12 +1590,14 @@ button.tag-chip.is-active {
 
 .lightbox-body {
   padding: 12px;
+  border-radius: var(--radius-well);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
   overflow: auto;
-  background: var(--sheet-bg);
+  background: linear-gradient(180deg, var(--well-bg-top) 0%, var(--well-bg-bot) 100%);
+  box-shadow: var(--deep-well-shadow);
 }
 
 #lightbox img {
@@ -1361,15 +1605,15 @@ button.tag-chip.is-active {
   max-width: 100%;
   max-height: 70vh;
   border-radius: 7px;
-  border: 1.5px solid #2b5488;
+  border: 2px solid #355780;
   background: #020814;
 }
 
 #lightbox-info {
   padding: 5px 14px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #041026 0%, #09234d 100%);
-  border: 1px solid #2d5486;
+  background: linear-gradient(180deg, #030b1b 0%, #09214a 100%);
+  border: 1px solid #264d80;
   color: var(--bondi-glow);
   font-family: var(--font-mono);
   font-size: 12px;
@@ -1380,17 +1624,16 @@ button.tag-chip.is-active {
   cursor: pointer;
   padding: 4px 11px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #3c4e66 0%, #243144 55%, #192332 100%);
-  border: 1px solid #597294;
-  color: #e4f2ff;
+  background: linear-gradient(180deg, #8b98ac 0%, #4e596a 46%, #242b37 52%, #4a5668 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.72);
+  border-bottom: 1.5px solid rgba(0, 0, 0, 0.9);
+  color: #f0f6fc;
   font-family: var(--font-pixel);
   font-size: 8.5px;
 }
 
 .lb-btn:hover {
-  background: linear-gradient(180deg, #2790cc 0%, #0b5a94 100%);
-  border-color: #6ef2ff;
-  color: #ffffff;
+  filter: brightness(1.16);
 }
 
 /* ==========================================================================
@@ -1418,8 +1661,13 @@ button.tag-chip.is-active {
   }
 
   .lab-masthead {
-    padding: 12px;
+    padding: 12px 14px;
     gap: 10px;
+  }
+
+  .lab-masthead::before,
+  .lab-masthead::after {
+    display: none;
   }
 
   .top-nav {

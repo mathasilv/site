@@ -21,7 +21,7 @@
         <div class="panel-body">
           <div id="post-root">Carregando...</div>
 
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:24px;padding-top:14px;border-top:1px solid rgba(48,69,97,0.2);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:24px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);">
             <a href="projects.html" class="aqua-btn">← VOLTAR PARA POSTS</a>
             <div style="display:flex;gap:8px;flex-wrap:wrap;" id="post-neighbors"></div>
           </div>
@@ -49,7 +49,6 @@
                 <td id="meta-format">—</td>
               </tr>
             </table>
-            <div class="tag-row" id="meta-tags" style="margin-top:10px;"></div>
           </div>
         </section>
 
@@ -102,7 +101,6 @@
       var metaId = document.getElementById("meta-id");
       var metaDate = document.getElementById("meta-date");
       var metaFormat = document.getElementById("meta-format");
-      var metaTags = document.getElementById("meta-tags");
       var neighbors = document.getElementById("post-neighbors");
 
       function fail(msg) {
@@ -161,8 +159,7 @@
                   headerHtml += "<h2>" + Site.esc(meta.title) + "</h2>";
                 }
                 if (meta && meta.date) {
-                  headerHtml += '<p class="post-meta-bar">DATA: ' + Site.esc(meta.date) +
-                    (meta.tags && meta.tags.length ? " | TAGS: " + Site.esc(meta.tags.join(", ")) : "") + "</p><hr />";
+                  headerHtml += '<p class="post-meta-bar">DATA: ' + Site.esc(meta.date) + "</p><hr />";
                 }
                 root.innerHTML = headerHtml + Site.renderMarkdown(txt);
               } else {
@@ -195,11 +192,6 @@
             if (modTitle) modTitle.textContent = "ARCHIVE // " + (p.date || id.toUpperCase());
             if (modMeta) modMeta.textContent = (p.format || "html").toUpperCase();
             if (metaDate) metaDate.textContent = p.date || "—";
-            if (metaTags && Array.isArray(p.tags)) {
-              metaTags.innerHTML = p.tags.map(function (tag) {
-                return '<span class="tag-chip">' + Site.esc(tag) + "</span>";
-              }).join("");
-            }
             if (neighbors) {
               var html = "";
               if (idx > 0) {

@@ -12,7 +12,7 @@
   <div class="lab-shell" id="top">
     <div id="site-header"></div>
 
-    <!-- HERO: FEATURED LATEST PROJECT + SYNTHWAVE RADIO DECK -->
+    <!-- HERO: FEATURED LATEST PROJECT + RADIO DECK -->
     <section class="hero-deck">
       <article class="chrome-panel">
         <div class="panel-header panel-header--accent">
@@ -24,10 +24,10 @@
         </div>
       </article>
 
-      <!-- WINAMP CHROMECORE SYNTHWAVE RADIO -->
-      <aside class="chrome-panel" aria-label="Synthwave Radio">
+      <!-- WINAMP CHROMECORE RADIO -->
+      <aside class="chrome-panel" aria-label="Radio">
         <div class="panel-header">
-          <h2 class="panel-title">SYNTHWAVE RADIO</h2>
+          <h2 class="panel-title">RADIO</h2>
           <span id="live-indicator" class="live-pill live-off">
             <span class="live-dot"></span>
             <span>LIVE</span>
@@ -95,35 +95,8 @@
         </div>
       </main>
 
-      <!-- RIGHT RAIL: LAB PROFILE + VISUAL ARCHIVE MINI + SYSTEM LOG -->
+      <!-- RIGHT RAIL: VISUAL ARCHIVE MINI + SYSTEM LOG -->
       <aside class="side-rail">
-        <section class="chrome-panel">
-          <div class="panel-header">
-            <h2 class="panel-title">LAB DOSSIER</h2>
-            <span class="panel-meta">SPEC // 01</span>
-          </div>
-          <div class="panel-body">
-            <table class="spec-table">
-              <tr>
-                <th>AUTHOR</th>
-                <td><strong>mathasilv</strong></td>
-              </tr>
-              <tr>
-                <th>FOCUS</th>
-                <td>Embedded, RF, Satélites &amp; IoT</td>
-              </tr>
-              <tr>
-                <th>STACK</th>
-                <td>C/C++, Python, ESP32, STM32</td>
-              </tr>
-              <tr>
-                <th>SOURCE</th>
-                <td><a href="https://github.com/mathasilv" target="_blank" rel="noopener">github.com/mathasilv ↗</a></td>
-              </tr>
-            </table>
-          </div>
-        </section>
-
         <section class="chrome-panel" id="gallery">
           <div class="panel-header">
             <h2 class="panel-title">VISUAL ARCHIVE</h2>
@@ -144,7 +117,7 @@
           <div class="panel-body--metal">
             <div class="lcd-screen">
               <ul class="log-list">
-                <li>2026.12 — Chromecore layout + Markdown engine</li>
+                <li>2026.12 — Chromecore 3D metal chassis + Markdown</li>
                 <li>2026.01 — Homelab Monitor (STM32 TFT)</li>
                 <li>2025.12 — NPA Ground Station v5.2</li>
                 <li>2025.04 — OrbitScout TLE Tracker</li>
@@ -181,17 +154,6 @@
   <script src="assets/radio.js"></script>
   <script>
     (function () {
-      function renderTags(tags) {
-        if (!Array.isArray(tags) || !tags.length) return "";
-        return (
-          '<div class="tag-row">' +
-          tags.map(function (tag) {
-            return '<span class="tag-chip">' + Site.esc(tag) + "</span>";
-          }).join("") +
-          "</div>"
-        );
-      }
-
       fetch("posts/posts.json")
         .then(function (r) { return r.json(); })
         .then(function (posts) {
@@ -228,15 +190,14 @@
             '    <div class="featured-kicker">ENTRY #' + String(sorted.length).padStart(2, "0") + " // " + fDate + "</div>" +
             '    <h3 class="featured-title">' + fTitle + "</h3>" +
             '    <p class="featured-excerpt">' + fExcerpt + "</p>" +
-            renderTags(first.tags) +
-            '    <div style="margin-top:12px;"><a class="aqua-btn" href="post.html?id=' + fId + '">OPEN ENTRY ▸</a></div>' +
+            '    <div><a class="aqua-btn" href="post.html?id=' + fId + '">OPEN ENTRY ▸</a></div>' +
             "  </div>" +
             (fCover
               ? '<div class="featured-cover-frame"><img src="' + fCover + '" alt="' + fTitle + '" data-lightbox="' + fTitle + '" loading="lazy" /></div>'
               : "") +
             "</div>";
 
-          // Recent Feed (#2..#5)
+          // Recent Feed (#2..#6)
           var rest = sorted.slice(1, 6);
           feedRoot.innerHTML = "";
           rest.forEach(function (p) {
@@ -256,7 +217,6 @@
               "  </div>" +
               '  <p class="entry-excerpt">' + e + "</p>" +
               '  <div class="entry-foot">' +
-              renderTags(p.tags) +
               '    <a class="aqua-btn" href="post.html?id=' + id + '">READ ▸</a>' +
               "  </div>" +
               "</div>" +
