@@ -357,48 +357,54 @@ STUDIO_HTML = r"""<!DOCTYPE html>
     .item-list { display:flex; flex-direction:column; gap:6px; max-height:600px; overflow:auto; }
     .list-row {
       display:flex; align-items:center; justify-content:space-between; gap:8px;
-      padding:8px 10px; border-radius:8px; background:#fff; border:1px solid #b4c5d9;
-      cursor:pointer; text-align:left; font-family:var(--font-body); font-size:12px; color:#142438;
+      padding:8px 10px; border-radius:8px; background:#142034; border:1px solid #2f4563;
+      cursor:pointer; text-align:left; font-family:var(--font-body); font-size:12px; color:#dcebf9;
     }
-    .list-row:hover { border-color:#0086c4; background:#eff8ff; }
-    .list-row.is-active { background:linear-gradient(180deg,#e4f7ff 0%,#cceeff 100%); border-color:#0066a1; font-weight:bold; }
+    .list-row:hover { border-color:#20c8f5; background:#1b2c47; }
+    .list-row.is-active { background:linear-gradient(180deg,#124a78 0%,#0b3257 100%); border-color:#6ef2ff; color:#ffffff; font-weight:bold; }
     .field-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
     .field { display:flex; flex-direction:column; gap:4px; margin-bottom:10px; }
-    .field label { font-family:var(--font-mono); font-size:11px; color:#2b4768; text-transform:uppercase; }
+    .field label { font-family:var(--font-mono); font-size:11px; color:#8fb2d6; text-transform:uppercase; }
     .field input, .field select, .field textarea {
-      width:100%; padding:8px 10px; border-radius:7px; border:1px solid #8ea3bc;
-      background:#ffffff; color:#142438; font-family:var(--font-body); font-size:12.5px;
+      width:100%; padding:8px 10px; border-radius:7px; border:1px solid #355073;
+      background:#081224; color:#e4f2ff; font-family:var(--font-body); font-size:12.5px;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline:none; border-color:#20c8f5; box-shadow:0 0 8px rgba(32,200,245,0.3);
     }
     .field textarea { font-family:var(--font-mono); min-height:260px; resize:vertical; line-height:1.55; }
     .md-toolbar { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
     .editor-split { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     .preview-pane {
-      padding:12px 14px; border-radius:8px; border:1px solid #9ab0c9; background:#f6f9fd;
+      padding:12px 14px; border-radius:8px; border:1px solid #314b6e; background:#0b1424;
       min-height:260px; max-height:460px; overflow:auto;
     }
     .drop-zone {
-      border:2px dashed #0086c4; border-radius:12px; padding:26px 16px; text-align:center;
-      background:linear-gradient(180deg,#f0f9ff 0%,#e2f3fc 100%); cursor:pointer;
+      border:2px dashed #20c8f5; border-radius:12px; padding:26px 16px; text-align:center;
+      background:linear-gradient(180deg,#0c1b33 0%,#081326 100%); color:#dcebf9; cursor:pointer;
       transition:all 0.15s ease; margin-bottom:12px;
     }
-    .drop-zone.is-drag { background:#cceeff; border-color:#004675; transform:scale(1.01); }
+    .drop-zone.is-drag { background:#112c52; border-color:#6ef2ff; transform:scale(1.01); }
     .photo-admin-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; }
     .photo-admin-card {
-      padding:10px; border-radius:10px; background:#fff; border:1px solid #aebfd4;
+      padding:10px; border-radius:10px; background:#142034; border:1px solid #314866;
       display:flex; flex-direction:column; gap:7px;
+    }
+    .photo-admin-card input {
+      background:#081224; color:#e4f2ff; border:1px solid #355073 !important;
     }
     .photo-admin-card img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:6px; border:1px solid #355275; }
     .toast {
       position:fixed; bottom:18px; right:18px; padding:10px 16px; border-radius:999px;
       background:linear-gradient(180deg,#051430 0%,#0b295c 100%); color:#6ef2ff;
-      border:1.5px solid #19c4f2; font-family:var(--font-mono); font-size:12px;
-      box-shadow:0 8px 24px rgba(0,0,0,0.4); display:none; z-index:9999;
+      border:1.5px solid #20c8f5; font-family:var(--font-mono); font-size:12px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.65); display:none; z-index:9999;
     }
     .danger-btn {
-      padding:5px 12px; border-radius:999px; border:1px solid #9c2b3b; background:#fff0f2;
-      color:#8f182a; font-family:var(--font-pixel); font-size:8.5px; cursor:pointer;
+      padding:5px 12px; border-radius:999px; border:1px solid #b83b4e; background:#38121b;
+      color:#ff9aa8; font-family:var(--font-pixel); font-size:8.5px; cursor:pointer;
     }
-    .danger-btn:hover { background:#ffd9df; }
+    .danger-btn:hover { background:#541a28; color:#ffffff; }
     .hidden { display:none !important; }
     @media (max-width:900px) { .studio-grid, .editor-split, .field-grid { grid-template-columns:1fr; } }
   </style>
@@ -512,7 +518,7 @@ STUDIO_HTML = r"""<!DOCTYPE html>
         <div class="panel-body">
           <div class="drop-zone" id="drop-zone">
             <strong style="font-family:var(--font-display);font-size:13px;">ARRASTE UMA IMAGEM AQUI OU CLIQUE PARA ESCOLHER</strong>
-            <div id="picked-file-name" style="margin-top:6px;font-family:var(--font-mono);color:#2b4768;">Nenhum arquivo selecionado</div>
+            <div id="picked-file-name" style="margin-top:6px;font-family:var(--font-mono);color:#8fb2d6;">Nenhum arquivo selecionado</div>
             <input id="photo-file-input" type="file" accept="image/*" class="hidden" />
           </div>
 
