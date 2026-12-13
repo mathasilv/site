@@ -7,17 +7,12 @@
   <title>WINAMP DECK — MATHASILV's LAB</title>
   <link rel="stylesheet" href="assets/style.css" />
   <style>
-    .winamp-page-wrap {
-      max-width: 480px;
-      margin: 24px auto;
-    }
-
     .winamp-stage {
-      padding: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
+      padding: 20px;
     }
 
     #winamp-container {
@@ -28,37 +23,30 @@
 </head>
 
 <body>
-  <div class="chrome-chassis winamp-page-wrap">
-    <div class="os-titlebar">
-      <div class="os-titlebar-left">
-        <span class="aqua-orbs" aria-hidden="true">
-          <span class="aqua-orb aqua-orb--cyan"></span>
-          <span class="aqua-orb aqua-orb--silver"></span>
-          <span class="aqua-orb aqua-orb--lime"></span>
-        </span>
-        <span class="os-titlebar-label">MATHASILV_LAB // WINAMP_DECK</span>
-      </div>
-      <div class="os-titlebar-right">
-        <span class="os-clock-pill" id="os-clock">00:00:00</span>
-      </div>
-    </div>
+  <div class="lab-shell">
+    <div id="site-header"></div>
 
-    <div class="winamp-stage">
-      <div class="chrome-module" style="width:100%;display:flex;justify-content:center;padding:14px;">
+    <main class="chrome-panel">
+      <div class="panel-header panel-header--accent">
+        <h1 class="panel-title">WINAMP DECK</h1>
+        <span class="panel-meta">NIGHTRIDE.FM // STREAM</span>
+      </div>
+      <div class="panel-body winamp-stage">
         <div id="winamp-container"></div>
-      </div>
 
-      <div class="lcd-screen" style="width:100%;font-family:var(--font-mono);font-size:11.5px;">
-        Dica: clique em PLAY para iniciar a rádio Nightride.FM ou arraste arquivos <code>.mp3</code> / skins <code>.wsz</code> diretamente sobre o player!
-      </div>
+        <div class="lcd-screen" style="max-width:520px;width:100%;font-family:var(--font-mono);font-size:11.5px;text-align:center;">
+          Clique em PLAY para tocar Nightride.FM ou arraste arquivos <code>.mp3</code> / skins <code>.wsz</code> diretamente sobre o player.
+        </div>
 
-      <div>
-        <a href="index.html" class="view-all-btn">← VOLTAR PARA O LAB</a>
+        <a href="index.html" class="aqua-btn">← VOLTAR PARA O LAB</a>
       </div>
-    </div>
+    </main>
+
+    <div id="site-footer"></div>
   </div>
 
   <script src="assets/site.js"></script>
+  <script src="assets/nav.js"></script>
   <script src="https://unpkg.com/webamp@2.2.0/built/webamp.bundle.min.js"></script>
   <script>
     var tracks = [

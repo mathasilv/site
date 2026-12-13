@@ -9,116 +9,40 @@
 </head>
 
 <body>
-  <div class="chrome-chassis" id="top">
-    <div class="os-titlebar">
-      <div class="os-titlebar-left">
-        <span class="aqua-orbs" aria-hidden="true">
-          <span class="aqua-orb aqua-orb--cyan"></span>
-          <span class="aqua-orb aqua-orb--silver"></span>
-          <span class="aqua-orb aqua-orb--lime"></span>
-        </span>
-        <span class="os-titlebar-label">MATHASILV_LAB // VISUAL_ARCHIVE.IMG</span>
-      </div>
-      <div class="os-titlebar-right">
-        <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="os-clock-pill" id="os-clock">00:00:00</span>
-      </div>
-    </div>
+  <div class="lab-shell" id="top">
+    <div id="site-header"></div>
 
-    <header class="deck-header">
-      <div class="header-grid header-grid--compact">
-        <div class="porthole-visor">
-          <div class="porthole-visor-inner">
-            <img src="photos/spinning-planet.gif" alt="Spinning Planet" loading="lazy" />
-          </div>
+    <main class="chrome-panel">
+      <div class="panel-header panel-header--accent">
+        <h1 class="panel-title">VISUAL ARCHIVE</h1>
+        <span class="panel-meta"><span id="img-count">0</span> IMAGES</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="filter-toolbar">
+          <div class="tag-row" id="photo-tag-filters"></div>
+          <span class="panel-meta">CLIQUE NA FOTO PARA AMPLIAR (← / → NAVEGA)</span>
         </div>
 
-        <div class="header-brand">
-          <div class="wordmark-bezel">
-            <h1 class="chrome-wordmark">MATHASILV's LAB</h1>
-          </div>
-          <div class="brand-subtitle-row">
-            <span class="brand-pill">VISUAL ARCHIVE</span>
-          </div>
-        </div>
-
-        <div class="porthole-visor">
-          <div class="porthole-visor-inner">
-            <img src="photos/satellite.gif" alt="Satellite" loading="lazy" />
-          </div>
+        <div id="photo-grid" class="photo-grid">
+          <div class="lcd-screen">Carregando galeria...</div>
         </div>
       </div>
+    </main>
 
-      <div class="marquee-container">
-        <span class="marquee-tag">OPTICAL</span>
-        <div class="marquee-viewport">
-          <div class="marquee-track">
-            VISUAL ARCHIVE DATABASE — AUTO LOAD FROM photos/photos.json — CLICK ANY CARTRIDGE TO ZOOM
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <div class="deck-body">
-      <aside class="deck-sidebar">
-        <div id="site-nav"></div>
-
-        <section class="chrome-module">
-          <div class="module-bar">
-            <h4 class="module-title">OPTICAL STATUS</h4>
-            <span class="aqua-orb aqua-orb--lime" aria-hidden="true"></span>
-          </div>
-          <div class="lcd-screen">
-            <ul class="log-list">
-              <li>MANIFEST: photos.json</li>
-              <li>LIGHTBOX: READY</li>
-              <li>CLICK IMAGE TO ZOOM</li>
-            </ul>
-          </div>
-        </section>
-      </aside>
-
-      <main class="deck-main">
-        <section class="chrome-module">
-          <div class="module-bar module-bar--bondi">
-            <h2 class="module-title">GALERIA</h2>
-            <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
-          </div>
-
-          <div class="gallery-stats">
-            <span>◈ IMAGES LOADED: <strong id="img-count">0</strong></span>
-            <span>MODE: HI-RES LIGHTBOX</span>
-          </div>
-
-          <div id="photo-grid" class="photo-grid"></div>
-
-          <hr class="retro" />
-
-          <div style="text-align:center;">
-            <a href="#top" class="mini-pill-link">▲ SCROLL TO TOP</a>
-          </div>
-        </section>
-      </main>
-    </div>
-
-    <footer class="deck-footer">
-      <div class="footer-links">
-        <a href="index.html" class="mini-pill-link">HOME</a>
-        <a href="projects.html" class="mini-pill-link">POSTS</a>
-        <a href="mailto:msouza449@gmail.com" class="mini-pill-link">CONTACT</a>
-      </div>
-      <div class="footer-plate">
-        COPYRIGHT &copy; 1999–2026 MATHASILV. ALL RIGHTS RESERVED.
-      </div>
-    </footer>
+    <div id="site-footer"></div>
   </div>
 
   <!-- CHROMECORE WINDOW LIGHTBOX -->
   <div id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de imagem">
     <div class="lightbox-window">
       <div class="lightbox-bar">
-        <span>◈ IMAGE VIEWER // VISUAL ARCHIVE</span>
-        <button id="lightbox-close" type="button">CLOSE [ESC]</button>
+        <span>IMAGE VIEWER // VISUAL ARCHIVE</span>
+        <div class="lightbox-actions">
+          <button id="lightbox-prev" class="lb-btn" type="button">◀ PREV</button>
+          <button id="lightbox-next" class="lb-btn" type="button">NEXT ▶</button>
+          <button id="lightbox-close" class="lb-btn" type="button">CLOSE [ESC]</button>
+        </div>
       </div>
       <div class="lightbox-body">
         <img id="lightbox-img" src="" alt="Lightbox image" />
@@ -130,45 +54,84 @@
   <script src="assets/site.js"></script>
   <script src="assets/nav.js"></script>
   <script>
-    var PHOTO_DIR = "photos/";
+    (function () {
+      var PHOTO_DIR = "photos/";
+      var allPhotos = [];
+      var activeTag = "ALL";
+      var grid = document.getElementById("photo-grid");
+      var tagBox = document.getElementById("photo-tag-filters");
+      var countEl = document.getElementById("img-count");
 
-    fetch(PHOTO_DIR + "photos.json")
-      .then(function (r) { return r.json(); })
-      .then(function (list) {
-        var grid = document.getElementById("photo-grid");
+      function normalize(item) {
+        if (typeof item === "string") return { file: item, caption: item, tag: "" };
+        return {
+          file: item.file || "",
+          caption: item.caption || item.file || "",
+          tag: item.tag || "",
+          date: item.date || ""
+        };
+      }
+
+      function render() {
+        var list = allPhotos.filter(function (p) {
+          return activeTag === "ALL" || p.tag === activeTag;
+        });
+
+        countEl.textContent = String(list.length);
+        if (!list.length) {
+          grid.innerHTML = "<div class='lcd-screen'>Nenhuma foto nessa categoria.</div>";
+          return;
+        }
+
         grid.innerHTML = "";
         list.forEach(function (item) {
-          var file = (typeof item === "string") ? item : item.file;
-          var caption = (typeof item === "string") ? item : (item.caption || item.file);
-
           var frame = document.createElement("figure");
           frame.className = "photo-frame";
-          frame.style.margin = "0";
-
-          var viewport = document.createElement("div");
-          viewport.className = "photo-viewport";
-
-          var img = document.createElement("img");
-          img.loading = "lazy";
-          img.alt = caption || file;
-          img.src = PHOTO_DIR + file;
-          img.setAttribute("data-lightbox", caption || file);
-
-          var cap = document.createElement("figcaption");
-          cap.className = "caption";
-          cap.textContent = caption || file;
-
-          viewport.appendChild(img);
-          frame.appendChild(viewport);
-          frame.appendChild(cap);
+          var fullCap = item.caption + (item.date ? " — " + item.date : "");
+          frame.innerHTML =
+            '<div class="photo-viewport">' +
+            '  <img src="' + PHOTO_DIR + encodeURI(item.file) + '" alt="' + Site.esc(item.caption) + '" data-lightbox="' + Site.esc(fullCap) + '" loading="lazy" />' +
+            "</div>" +
+            '<figcaption class="photo-meta">' +
+            '  <span class="photo-caption">' + Site.esc(item.caption) + "</span>" +
+            (item.tag ? '<span class="photo-tag-mini">' + Site.esc(item.tag) + "</span>" : "") +
+            "</figcaption>";
           grid.appendChild(frame);
         });
-        document.getElementById("img-count").textContent = String(list.length);
-      })
-      .catch(function () {
-        document.getElementById("photo-grid").innerHTML =
-          "<div class='lcd-screen'>Erro: não achei photos/photos.json</div>";
-      });
+      }
+
+      function buildTags() {
+        var seen = {};
+        allPhotos.forEach(function (p) {
+          if (p.tag) seen[p.tag] = (seen[p.tag] || 0) + 1;
+        });
+        var tags = ["ALL"].concat(Object.keys(seen).sort());
+        tagBox.innerHTML = "";
+        tags.forEach(function (tag) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tag-chip" + (tag === activeTag ? " is-active" : "");
+          btn.textContent = tag === "ALL" ? "ALL (" + allPhotos.length + ")" : tag + " (" + seen[tag] + ")";
+          btn.addEventListener("click", function () {
+            activeTag = tag;
+            buildTags();
+            render();
+          });
+          tagBox.appendChild(btn);
+        });
+      }
+
+      fetch(PHOTO_DIR + "photos.json")
+        .then(function (r) { return r.json(); })
+        .then(function (list) {
+          allPhotos = list.map(normalize);
+          buildTags();
+          render();
+        })
+        .catch(function () {
+          grid.innerHTML = "<div class='lcd-screen'>Erro: não achei photos/photos.json</div>";
+        });
+    })();
   </script>
 </body>
 

@@ -9,77 +9,31 @@
 </head>
 
 <body>
-  <div class="chrome-chassis" id="top">
-    <!-- TOP AQUA / CHROMECORE OS BAR -->
-    <div class="os-titlebar">
-      <div class="os-titlebar-left">
-        <span class="aqua-orbs" aria-hidden="true">
-          <span class="aqua-orb aqua-orb--cyan"></span>
-          <span class="aqua-orb aqua-orb--silver"></span>
-          <span class="aqua-orb aqua-orb--lime"></span>
-        </span>
-        <span class="os-titlebar-label">MATHASILV_LAB // CHROMECORE.OS v2.0</span>
-      </div>
-      <div class="os-titlebar-right">
-        <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="os-clock-pill" id="os-clock">00:00:00</span>
-      </div>
-    </div>
+  <div class="lab-shell" id="top">
+    <div id="site-header"></div>
 
-    <!-- HEADER HARDWARE DECK -->
-    <header class="deck-header">
-      <div class="header-grid">
-        <div class="porthole-visor" title="Orbital Telemetry">
-          <div class="porthole-visor-inner">
-            <img src="photos/spinning-planet.gif" alt="Spinning Planet" loading="lazy" />
-          </div>
+    <!-- HERO: FEATURED LATEST PROJECT + SYNTHWAVE RADIO DECK -->
+    <section class="hero-deck">
+      <article class="chrome-panel">
+        <div class="panel-header panel-header--accent">
+          <h2 class="panel-title">FEATURED ENTRY</h2>
+          <span class="panel-meta" id="featured-meta">LATEST</span>
         </div>
-
-        <div class="header-brand">
-          <div class="brand-eyebrow">◈ SECTOR 2000 // PERSONAL RESEARCH TERMINAL ◈</div>
-          <div class="wordmark-bezel">
-            <h1 class="chrome-wordmark">MATHASILV's LAB</h1>
-          </div>
-          <div class="brand-subtitle-row">
-            <span class="brand-pill">EXPLORATION • SCIENCE • CODE</span>
-          </div>
+        <div class="panel-body" id="featured-root">
+          <div class="lcd-screen">Carregando destaque...</div>
         </div>
+      </article>
 
-        <div class="porthole-visor" title="Satellite Link">
-          <div class="porthole-visor-inner">
-            <img src="photos/satellite.gif" alt="Satellite" loading="lazy" />
-          </div>
+      <!-- WINAMP CHROMECORE SYNTHWAVE RADIO -->
+      <aside class="chrome-panel" aria-label="Synthwave Radio">
+        <div class="panel-header">
+          <h2 class="panel-title">SYNTHWAVE RADIO</h2>
+          <span id="live-indicator" class="live-pill live-off">
+            <span class="live-dot"></span>
+            <span>LIVE</span>
+          </span>
         </div>
-      </div>
-
-      <div class="marquee-container">
-        <span class="marquee-tag">DATA BUS</span>
-        <div class="marquee-viewport">
-          <div class="marquee-track">
-            WELCOME TO THE ARCHIVES — SITE UPDATED <span id="marquee-date"></span> &nbsp;///&nbsp;
-            Y2K CHROMECORE DECK ONLINE &nbsp;///&nbsp;
-            EXPLORATION • SCIENCE • CODE • RADIO • VISUAL ARCHIVE
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- BODY CONSOLE: LEFT SIDEBAR + MAIN DECK -->
-    <div class="deck-body">
-      <aside class="deck-sidebar">
-        <!-- COMMAND NAV -->
-        <div id="site-nav"></div>
-
-        <!-- SYNTHWAVE RADIO (WINAMP CHROMECORE DECK) -->
-        <section class="chrome-module radio-deck" aria-label="Synthwave Radio">
-          <div class="module-bar">
-            <h4 class="module-title">SYNTHWAVE RADIO</h4>
-            <span id="live-indicator" class="live-pill live-off">
-              <span class="live-dot"></span>
-              <span>LIVE</span>
-            </span>
-          </div>
-
+        <div class="panel-body--metal">
           <div class="lcd-screen radio-lcd">
             <div class="radio-lcd-top">
               <span class="radio-clock" id="rp-time">00:00</span>
@@ -91,7 +45,7 @@
             </div>
 
             <div class="spectrum-well" id="rp-spectrum-well" title="Clique para alternar Espectro / Osciloscópio">
-              <canvas id="rp-spectrum" width="220" height="58"></canvas>
+              <canvas id="rp-spectrum" width="240" height="58"></canvas>
               <span class="spectrum-mode-tag" id="rp-mode-tag">SPEC</span>
             </div>
 
@@ -116,157 +70,104 @@
 
           <div class="radio-footer-row">
             <span>CLICK LCD: SPEC/WAVE</span>
-            <a href="winamp.html" class="mini-pill-link">WINAMP ↗</a>
+            <a href="winamp.html" class="silver-btn">WINAMP ↗</a>
           </div>
 
           <audio id="rp-audio" preload="none" crossorigin="anonymous">
             <source src="https://stream.nightride.fm/nightride.mp3" type="audio/mpeg" />
           </audio>
+        </div>
+      </aside>
+    </section>
+
+    <!-- MAIN 2-COLUMN EDITORIAL LAYOUT -->
+    <div class="editorial-grid">
+      <!-- LEFT: RECENT POSTS FEED -->
+      <main class="chrome-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">RECENT ENTRIES</h2>
+          <a href="projects.html" class="silver-btn" id="all-posts-link">ALL POSTS ▸</a>
+        </div>
+        <div class="panel-body">
+          <div class="post-feed" id="latest-posts">
+            <div class="lcd-screen">Carregando posts...</div>
+          </div>
+        </div>
+      </main>
+
+      <!-- RIGHT RAIL: LAB PROFILE + VISUAL ARCHIVE MINI + SYSTEM LOG -->
+      <aside class="side-rail">
+        <section class="chrome-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">LAB DOSSIER</h2>
+            <span class="panel-meta">SPEC // 01</span>
+          </div>
+          <div class="panel-body">
+            <table class="spec-table">
+              <tr>
+                <th>AUTHOR</th>
+                <td><strong>mathasilv</strong></td>
+              </tr>
+              <tr>
+                <th>FOCUS</th>
+                <td>Embedded, RF, Satélites &amp; IoT</td>
+              </tr>
+              <tr>
+                <th>STACK</th>
+                <td>C/C++, Python, ESP32, STM32</td>
+              </tr>
+              <tr>
+                <th>SOURCE</th>
+                <td><a href="https://github.com/mathasilv" target="_blank" rel="noopener">github.com/mathasilv ↗</a></td>
+              </tr>
+            </table>
+          </div>
         </section>
 
-        <!-- SYSTEM LOG -->
-        <section class="chrome-module" aria-label="Log Entry">
-          <div class="module-bar">
-            <h4 class="module-title">LOG ENTRY</h4>
-            <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
+        <section class="chrome-panel" id="gallery">
+          <div class="panel-header">
+            <h2 class="panel-title">VISUAL ARCHIVE</h2>
+            <a href="gallery.html" class="silver-btn">GALLERY ▸</a>
           </div>
-          <div class="lcd-screen">
-            <ul class="log-list" id="log-list">
-              <li>12/26 Chromecore Y2K chassis online</li>
-              <li>12/26 New layout (no guestbook)</li>
-              <li>12/26 Posts system added</li>
-              <li>12/26 Gallery manifest enabled</li>
-            </ul>
-          </div>
-        </section>
-
-        <!-- 88x31 BADGES -->
-        <section class="chrome-module" aria-label="Badges 88x31">
-          <div class="module-bar">
-            <h4 class="module-title">BADGES // 88x31</h4>
-            <span class="aqua-orb aqua-orb--cyan" aria-hidden="true"></span>
-          </div>
-          <div class="lcd-screen">
-            <div class="badge-grid">
-              <a href="https://github.com" target="_blank" rel="noopener">
-                <img src="badges/github.gif" alt="GitHub" />
-              </a>
-              <a href="https://korn.com" target="_blank" rel="noopener">
-                <img src="badges/korncom.gif" alt="korn.com" />
-              </a>
-              <a href="#" onclick="return false;">
-                <img src="badges/duvigneaud.gif" alt="duvignaud" />
-              </a>
-              <a href="#" onclick="return false;">
-                <img src="badges/besteyes.gif" alt="Best Viewed With Eyes" />
-              </a>
-              <a href="#" onclick="return false;">
-                <img src="badges/fingerofgod.gif" alt="Finger of God" />
-              </a>
-              <a href="#" onclick="return false;">
-                <img src="badges/akageobutton2.gif" alt="Geocities" />
-              </a>
-              <a href="https://www.linux.org" target="_blank" rel="noopener">
-                <img src="badges/linuxnow2.gif" alt="Linux Now" />
-              </a>
-              <a href="https://www.noaa.gov" target="_blank" rel="noopener">
-                <img src="badges/noaa.gif" alt="NOAA" />
-              </a>
+          <div class="panel-body">
+            <div class="photo-grid photo-grid--mini" id="gallery-preview">
+              <div class="lcd-screen">Carregando...</div>
             </div>
           </div>
         </section>
 
-        <!-- VIEWERS ONLINE -->
-        <section class="chrome-module" aria-label="Viewers Online">
-          <div class="module-bar">
-            <h4 class="module-title">VIEWERS ONLINE</h4>
-            <span class="aqua-orb aqua-orb--lime" aria-hidden="true"></span>
+        <section class="chrome-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">SYSTEM LOG</h2>
+            <span class="panel-meta">CHANGELOG</span>
           </div>
-          <div class="lcd-screen" style="text-align:center;">
-            <div id="wau-widget" style="display:flex;justify-content:center;"></div>
-            <script id="_wauqn9">
-              var _wau = _wau || [];
-              _wau.push(["dynamic", "qr6wf59vj9", "qn9", "00558cffffff", "small"]);
-            </script>
-            <script async src="https://waust.at/d.js"></script>
-          </div>
-        </section>
-
-        <!-- NYAN CAT INSIDE TRANSLUCENT BONDI BLUE iMAC G3 MONITOR -->
-        <section class="imac-crt-shell" aria-label="Nyan Cat CRT">
-          <div class="imac-crt-bezel">
-            <div class="imac-crt-screen">
-              <img src="nyan-cat.gif" alt="Nyan Cat" loading="lazy" />
+          <div class="panel-body--metal">
+            <div class="lcd-screen">
+              <ul class="log-list">
+                <li>2026.12 — Chromecore layout + Markdown engine</li>
+                <li>2026.01 — Homelab Monitor (STM32 TFT)</li>
+                <li>2025.12 — NPA Ground Station v5.2</li>
+                <li>2025.04 — OrbitScout TLE Tracker</li>
+              </ul>
             </div>
-          </div>
-          <div class="imac-crt-chin">
-            <span>iLAB G3 CRT</span>
-            <span class="aqua-orb aqua-orb--lime" aria-hidden="true"></span>
           </div>
         </section>
       </aside>
-
-      <!-- MAIN CONTENT DECK -->
-      <main class="deck-main">
-        <!-- LATEST POSTS MODULE -->
-        <section class="chrome-module" style="margin-bottom:18px;">
-          <div class="module-bar module-bar--bondi">
-            <h2 class="module-title">LATEST POSTS</h2>
-            <span class="aqua-orbs" aria-hidden="true">
-              <span class="aqua-orb aqua-orb--silver"></span>
-              <span class="aqua-orb aqua-orb--cyan"></span>
-            </span>
-          </div>
-
-          <div id="latest-posts" style="padding:4px 2px;">
-            <div class="lcd-screen">Carregando posts...</div>
-          </div>
-
-          <div style="text-align:center;margin-top:10px;">
-            <a href="projects.html" class="view-all-btn">VIEW ALL POSTS ▸</a>
-          </div>
-        </section>
-
-        <!-- CLASSIC ANIMATED BANNER IN SMOKED-GLASS VISOR -->
-        <div class="display-visor-strip">
-          <img src="CHDL7ZNF5BU3KO5ZLZSFRVSOM6C5OKIO.gif" width="400" alt="Animated Y2K Banner" loading="lazy" />
-        </div>
-
-        <hr class="retro" />
-
-        <!-- VISUAL ARCHIVE MODULE -->
-        <section class="chrome-module" id="gallery">
-          <div class="module-bar module-bar--bondi">
-            <h2 class="module-title">VISUAL ARCHIVE</h2>
-            <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
-          </div>
-
-          <div id="gallery-preview" class="photo-grid" style="padding:4px 2px;">
-            <div class="lcd-screen">Carregando preview...</div>
-          </div>
-
-          <div style="text-align:center;margin-top:12px;">
-            <a href="gallery.html" class="view-all-btn">VIEW COMPLETE GALLERY ▸</a>
-          </div>
-        </section>
-      </main>
     </div>
 
-    <!-- FOOTER CHROME PLATE -->
-    <footer class="deck-footer">
-      <div class="footer-plate">
-        COPYRIGHT &copy; 1999–2026 MATHASILV. ALL RIGHTS RESERVED. &nbsp;|&nbsp;
-        LAST MODIFIED <span id="last-mod"></span>
-      </div>
-    </footer>
+    <div id="site-footer"></div>
   </div>
 
   <!-- CHROMECORE WINDOW LIGHTBOX -->
   <div id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de imagem">
     <div class="lightbox-window">
       <div class="lightbox-bar">
-        <span>◈ IMAGE VIEWER // VISUAL ARCHIVE</span>
-        <button id="lightbox-close" type="button">CLOSE [ESC]</button>
+        <span>IMAGE VIEWER // VISUAL ARCHIVE</span>
+        <div class="lightbox-actions">
+          <button id="lightbox-prev" class="lb-btn" type="button">◀ PREV</button>
+          <button id="lightbox-next" class="lb-btn" type="button">NEXT ▶</button>
+          <button id="lightbox-close" class="lb-btn" type="button">CLOSE [ESC]</button>
+        </div>
       </div>
       <div class="lightbox-body">
         <img id="lightbox-img" src="" alt="Lightbox image" />
@@ -279,89 +180,126 @@
   <script src="assets/nav.js"></script>
   <script src="assets/radio.js"></script>
   <script>
-    // LATEST POSTS (from posts/posts.json)
-    fetch("posts/posts.json")
-      .then(function (r) { return r.json(); })
-      .then(function (posts) {
-        var root = document.getElementById("latest-posts");
-        var sorted = posts.slice().sort(function (x, y) {
-          return (y.date || "").localeCompare(x.date || "");
+    (function () {
+      function renderTags(tags) {
+        if (!Array.isArray(tags) || !tags.length) return "";
+        return (
+          '<div class="tag-row">' +
+          tags.map(function (tag) {
+            return '<span class="tag-chip">' + Site.esc(tag) + "</span>";
+          }).join("") +
+          "</div>"
+        );
+      }
+
+      fetch("posts/posts.json")
+        .then(function (r) { return r.json(); })
+        .then(function (posts) {
+          var sorted = posts.slice().sort(function (a, b) {
+            return (b.date || "").localeCompare(a.date || "");
+          });
+
+          var linkEl = document.getElementById("all-posts-link");
+          if (linkEl) linkEl.textContent = "ALL POSTS (" + sorted.length + ") ▸";
+
+          var featRoot = document.getElementById("featured-root");
+          var featMeta = document.getElementById("featured-meta");
+          var feedRoot = document.getElementById("latest-posts");
+
+          if (!sorted.length) {
+            featRoot.innerHTML = "<div class='lcd-screen'>Nenhum post ainda.</div>";
+            feedRoot.innerHTML = "<div class='lcd-screen'>Nenhum post ainda.</div>";
+            return;
+          }
+
+          // Hero Featured Entry (#1)
+          var first = sorted[0];
+          var fId = encodeURIComponent(first.id || "");
+          var fTitle = Site.esc(first.title || "Sem título");
+          var fDate = Site.esc(first.date || "");
+          var fExcerpt = Site.esc(first.excerpt || "");
+          var fCover = first.cover ? "photos/" + encodeURI(first.cover) : "";
+
+          if (featMeta) featMeta.textContent = fDate || "LATEST";
+
+          featRoot.innerHTML =
+            '<div class="featured-entry' + (fCover ? "" : " featured-entry--no-cover") + '">' +
+            "  <div>" +
+            '    <div class="featured-kicker">ENTRY #' + String(sorted.length).padStart(2, "0") + " // " + fDate + "</div>" +
+            '    <h3 class="featured-title">' + fTitle + "</h3>" +
+            '    <p class="featured-excerpt">' + fExcerpt + "</p>" +
+            renderTags(first.tags) +
+            '    <div style="margin-top:12px;"><a class="aqua-btn" href="post.html?id=' + fId + '">OPEN ENTRY ▸</a></div>' +
+            "  </div>" +
+            (fCover
+              ? '<div class="featured-cover-frame"><img src="' + fCover + '" alt="' + fTitle + '" data-lightbox="' + fTitle + '" loading="lazy" /></div>'
+              : "") +
+            "</div>";
+
+          // Recent Feed (#2..#5)
+          var rest = sorted.slice(1, 6);
+          feedRoot.innerHTML = "";
+          rest.forEach(function (p) {
+            var card = document.createElement("article");
+            var cover = p.cover ? "photos/" + encodeURI(p.cover) : "";
+            card.className = "entry-card" + (cover ? " entry-card--has-thumb" : "");
+            var t = Site.esc(p.title || "Sem título");
+            var d = Site.esc(p.date || "");
+            var e = Site.esc(p.excerpt || "");
+            var id = encodeURIComponent(p.id || "");
+
+            card.innerHTML =
+              "<div>" +
+              '  <div class="entry-head">' +
+              '    <h3 class="entry-title"><a href="post.html?id=' + id + '">' + t + "</a></h3>" +
+              '    <span class="date-badge">' + d + "</span>" +
+              "  </div>" +
+              '  <p class="entry-excerpt">' + e + "</p>" +
+              '  <div class="entry-foot">' +
+              renderTags(p.tags) +
+              '    <a class="aqua-btn" href="post.html?id=' + id + '">READ ▸</a>' +
+              "  </div>" +
+              "</div>" +
+              (cover
+                ? '<a class="entry-thumb" href="post.html?id=' + id + '"><img src="' + cover + '" alt="' + t + '" loading="lazy" /></a>'
+                : "");
+            feedRoot.appendChild(card);
+          });
+        })
+        .catch(function () {
+          document.getElementById("latest-posts").innerHTML =
+            "<div class='lcd-screen'>Erro ao carregar posts/posts.json</div>";
         });
-        var top = sorted.slice(0, 3);
 
-        if (!top.length) {
-          root.innerHTML = "<div class='lcd-screen'>Nenhum post ainda.</div>";
-          return;
-        }
-
-        root.innerHTML = "";
-        top.forEach(function (p) {
-          var card = document.createElement("article");
-          card.className = "project-card";
-          var t = Site.esc(p.title || "Sem título");
-          var d = Site.esc(p.date || "");
-          var e = Site.esc(p.excerpt || "");
-          var id = encodeURIComponent(p.id || "");
-          card.innerHTML =
-            '<div class="card-head">' +
-            "  <h4>" + t + "</h4>" +
-            '  <span class="post-date-chip">' + d + "</span>" +
-            "</div>" +
-            '<p class="card-excerpt">' + e + "</p>" +
-            '<div><a class="read-pill" href="post.html?id=' + id + '">READ TRANSMISSION ▸</a></div>';
-          root.appendChild(card);
+      // Mini Gallery Contact Sheet (top 4 photos)
+      fetch("photos/photos.json")
+        .then(function (r) { return r.json(); })
+        .then(function (list) {
+          var root = document.getElementById("gallery-preview");
+          var top = list.slice(0, 4);
+          if (!top.length) {
+            root.innerHTML = "<div class='lcd-screen'>Sem fotos ainda.</div>";
+            return;
+          }
+          root.innerHTML = "";
+          top.forEach(function (item) {
+            var file = (typeof item === "string") ? item : item.file;
+            var caption = (typeof item === "string") ? item : (item.caption || item.file);
+            var frame = document.createElement("figure");
+            frame.className = "photo-frame";
+            frame.innerHTML =
+              '<div class="photo-viewport">' +
+              '  <img src="photos/' + encodeURI(file) + '" alt="' + Site.esc(caption) + '" data-lightbox="' + Site.esc(caption) + '" loading="lazy" />' +
+              "</div>" +
+              '<figcaption class="photo-meta"><span class="photo-caption">' + Site.esc(caption) + "</span></figcaption>";
+            root.appendChild(frame);
+          });
+        })
+        .catch(function () {
+          document.getElementById("gallery-preview").innerHTML =
+            "<div class='lcd-screen'>Erro ao carregar photos/photos.json</div>";
         });
-      })
-      .catch(function () {
-        document.getElementById("latest-posts").innerHTML =
-          "<div class='lcd-screen'>Erro: não achei posts/posts.json</div>";
-      });
-
-    // GALLERY PREVIEW (from photos/photos.json)
-    var PHOTO_DIR = "photos/";
-    fetch(PHOTO_DIR + "photos.json")
-      .then(function (r) { return r.json(); })
-      .then(function (list) {
-        var root = document.getElementById("gallery-preview");
-        var top = list.slice(0, 4);
-
-        if (!top.length) {
-          root.innerHTML = "<div class='lcd-screen'>Sem fotos ainda.</div>";
-          return;
-        }
-
-        root.innerHTML = "";
-        top.forEach(function (item) {
-          var file = (typeof item === "string") ? item : item.file;
-          var caption = (typeof item === "string") ? item : (item.caption || item.file);
-
-          var frame = document.createElement("figure");
-          frame.className = "photo-frame";
-          frame.style.margin = "0";
-
-          var viewport = document.createElement("div");
-          viewport.className = "photo-viewport";
-
-          var img = document.createElement("img");
-          img.loading = "lazy";
-          img.src = PHOTO_DIR + file;
-          img.alt = caption || file;
-          img.setAttribute("data-lightbox", caption || file);
-
-          var cap = document.createElement("figcaption");
-          cap.className = "caption";
-          cap.textContent = caption || file;
-
-          viewport.appendChild(img);
-          frame.appendChild(viewport);
-          frame.appendChild(cap);
-          root.appendChild(frame);
-        });
-      })
-      .catch(function () {
-        document.getElementById("gallery-preview").innerHTML =
-          "<div class='lcd-screen'>Erro: não achei photos/photos.json</div>";
-      });
+    })();
   </script>
 </body>
 

@@ -1,7 +1,32 @@
 [
-  { "file": "IMG_0001.jpg", "caption": "galaxy" },
-  { "file": "gui.jpeg", "caption": "NPA Ground Station GUI" },
-  { "file": "orbitscout-device.jpeg", "caption": "OrbitScout Device" },
-  { "file": "homelab-display.jpg", "caption": "Homelab Display" },
-  { "file": "sattracker-schematic.png", "caption": "SatTracker Schematic" }
+  {
+    "file": "homelab-display.jpg",
+    "caption": "Homelab Display",
+    "tag": "Hardware",
+    "date": "2026-01-13"
+  },
+  {
+    "file": "gui.jpeg",
+    "caption": "NPA Ground Station GUI",
+    "tag": "GUI",
+    "date": "2025-12-27"
+  },
+  {
+    "file": "orbitscout-device.jpeg",
+    "caption": "OrbitScout Device",
+    "tag": "Hardware",
+    "date": "2025-04-13"
+  },
+  {
+    "file": "sattracker-schematic.png",
+    "caption": "SatTracker Schematic",
+    "tag": "Schematic",
+    "date": "2024-11-30"
+  },
+  {
+    "file": "IMG_0001.jpg",
+    "caption": "Galaxy",
+    "tag": "Space",
+    "date": "2024-01-01"
+  }
 ]

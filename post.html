@@ -9,107 +9,76 @@
 </head>
 
 <body>
-  <div class="chrome-chassis" id="top">
-    <div class="os-titlebar">
-      <div class="os-titlebar-left">
-        <span class="aqua-orbs" aria-hidden="true">
-          <span class="aqua-orb aqua-orb--cyan"></span>
-          <span class="aqua-orb aqua-orb--silver"></span>
-          <span class="aqua-orb aqua-orb--lime"></span>
-        </span>
-        <span class="os-titlebar-label" id="post-bar-label">MATHASILV_LAB // POST_VIEWER</span>
-      </div>
-      <div class="os-titlebar-right">
-        <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="os-clock-pill" id="os-clock">00:00:00</span>
-      </div>
-    </div>
+  <div class="lab-shell" id="top">
+    <div id="site-header"></div>
 
-    <header class="deck-header">
-      <div class="header-grid header-grid--compact">
-        <div class="porthole-visor">
-          <div class="porthole-visor-inner">
-            <img src="photos/spinning-planet.gif" alt="Spinning Planet" loading="lazy" />
+    <div class="editorial-grid">
+      <article class="chrome-panel">
+        <div class="panel-header panel-header--accent">
+          <h2 class="panel-title" id="post-module-title">TRANSMISSION</h2>
+          <span class="panel-meta" id="post-module-meta">READER</span>
+        </div>
+        <div class="panel-body">
+          <div id="post-root">Carregando...</div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:24px;padding-top:14px;border-top:1px solid rgba(48,69,97,0.2);">
+            <a href="projects.html" class="aqua-btn">← VOLTAR PARA POSTS</a>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;" id="post-neighbors"></div>
           </div>
         </div>
+      </article>
 
-        <div class="header-brand">
-          <div class="wordmark-bezel">
-            <h1 class="chrome-wordmark">MATHASILV's LAB</h1>
+      <aside class="side-rail">
+        <section class="chrome-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">ENTRY SPEC</h2>
+            <span class="panel-meta">META</span>
           </div>
-          <div class="brand-subtitle-row">
-            <span class="brand-pill">TRANSMISSION READER</span>
+          <div class="panel-body">
+            <table class="spec-table">
+              <tr>
+                <th>ID</th>
+                <td id="meta-id">—</td>
+              </tr>
+              <tr>
+                <th>DATE</th>
+                <td id="meta-date">—</td>
+              </tr>
+              <tr>
+                <th>FORMAT</th>
+                <td id="meta-format">—</td>
+              </tr>
+            </table>
+            <div class="tag-row" id="meta-tags" style="margin-top:10px;"></div>
           </div>
-        </div>
+        </section>
 
-        <div class="porthole-visor">
-          <div class="porthole-visor-inner">
-            <img src="photos/satellite.gif" alt="Satellite" loading="lazy" />
+        <section class="chrome-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">ACTIONS</h2>
           </div>
-        </div>
-      </div>
-
-      <div class="marquee-container">
-        <span class="marquee-tag">READER</span>
-        <div class="marquee-viewport">
-          <div class="marquee-track">
-            POST VIEWER — STREAMING DOCUMENT FROM posts/&lt;id&gt;.html — CLICK EMBEDDED IMAGES TO ZOOM
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <div class="deck-body">
-      <aside class="deck-sidebar">
-        <div id="site-nav"></div>
-
-        <section class="chrome-module">
-          <div class="module-bar">
-            <h4 class="module-title">NAVIGATION</h4>
-            <span class="aqua-orb aqua-orb--cyan" aria-hidden="true"></span>
-          </div>
-          <div style="text-align:center;">
-            <a href="projects.html" class="nav-btn">
-              <span>← VOLTAR POSTS</span>
-              <span class="nav-led" aria-hidden="true"></span>
-            </a>
+          <div class="panel-body" style="display:flex;flex-direction:column;gap:8px;">
+            <a href="projects.html" class="silver-btn">← TODOS OS POSTS</a>
+            <a href="gallery.html" class="silver-btn">VISUAL ARCHIVE ▸</a>
+            <a href="#top" class="silver-btn">▲ SUBIR AO TOPO</a>
           </div>
         </section>
       </aside>
-
-      <main class="deck-main">
-        <article class="chrome-module">
-          <div class="module-bar module-bar--bondi">
-            <h2 class="module-title" id="post-module-title">TRANSMISSION</h2>
-            <span class="vent-grooves" aria-hidden="true"><span></span><span></span><span></span></span>
-          </div>
-
-          <div id="post-root" class="lcd-screen">Carregando...</div>
-
-          <hr class="retro" />
-
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <a href="projects.html" class="view-all-btn">← VOLTAR PARA POSTS</a>
-            <a href="#top" class="mini-pill-link">▲ TOPO</a>
-          </div>
-        </article>
-      </main>
     </div>
 
-    <footer class="deck-footer">
-      <div class="footer-plate">
-        COPYRIGHT &copy; 1999–2026 MATHASILV. ALL RIGHTS RESERVED. &nbsp;|&nbsp;
-        LAST MODIFIED <span id="last-mod"></span>
-      </div>
-    </footer>
+    <div id="site-footer"></div>
   </div>
 
   <!-- CHROMECORE WINDOW LIGHTBOX -->
   <div id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de imagem">
     <div class="lightbox-window">
       <div class="lightbox-bar">
-        <span>◈ IMAGE VIEWER // POST MEDIA</span>
-        <button id="lightbox-close" type="button">CLOSE [ESC]</button>
+        <span>IMAGE VIEWER // POST MEDIA</span>
+        <div class="lightbox-actions">
+          <button id="lightbox-prev" class="lb-btn" type="button">◀ PREV</button>
+          <button id="lightbox-next" class="lb-btn" type="button">NEXT ▶</button>
+          <button id="lightbox-close" class="lb-btn" type="button">CLOSE [ESC]</button>
+        </div>
       </div>
       <div class="lightbox-body">
         <img id="lightbox-img" src="" alt="Lightbox image" />
@@ -119,6 +88,7 @@
   </div>
 
   <script src="assets/site.js"></script>
+  <script src="assets/markdown.js"></script>
   <script src="assets/nav.js"></script>
   <script>
     (function () {
@@ -127,11 +97,16 @@
       var id = params.get("id");
 
       var root = document.getElementById("post-root");
-      var barLabel = document.getElementById("post-bar-label");
       var modTitle = document.getElementById("post-module-title");
+      var modMeta = document.getElementById("post-module-meta");
+      var metaId = document.getElementById("meta-id");
+      var metaDate = document.getElementById("meta-date");
+      var metaFormat = document.getElementById("meta-format");
+      var metaTags = document.getElementById("meta-tags");
+      var neighbors = document.getElementById("post-neighbors");
 
       function fail(msg) {
-        root.textContent = msg;
+        root.innerHTML = '<div class="lcd-screen">' + Site.esc(msg) + "</div>";
       }
 
       if (!id) {
@@ -143,40 +118,103 @@
         return;
       }
 
-      if (barLabel) barLabel.textContent = "MATHASILV_LAB // POSTS/" + id.toUpperCase() + ".HTML";
+      if (metaId) metaId.textContent = id;
 
-      fetch("posts/" + encodeURIComponent(id) + ".html")
-        .then(function (r) {
-          if (!r.ok) throw new Error("not found");
-          return r.text();
-        })
-        .then(function (html) {
-          root.innerHTML = html;
+      function finalizeImages() {
+        root.querySelectorAll("img").forEach(function (img) {
+          var rawSrc = img.getAttribute("src") || "";
+          if (rawSrc.indexOf("../photos/") === 0) {
+            img.setAttribute("src", rawSrc.replace(/^\.\.\//, ""));
+          }
+          if (!img.hasAttribute("data-lightbox")) {
+            img.setAttribute("data-lightbox", img.alt || id);
+          }
+        });
+      }
 
-          // Normalize ../photos/ paths and enable lightbox zoom on embedded post images
-          root.querySelectorAll("img").forEach(function (img) {
-            var rawSrc = img.getAttribute("src") || "";
-            if (rawSrc.indexOf("../photos/") === 0) {
-              img.setAttribute("src", rawSrc.replace(/^\.\.\//, ""));
-            }
-            if (!img.hasAttribute("data-lightbox")) {
-              img.setAttribute("data-lightbox", img.alt || id);
-            }
-          });
+      function loadContent(meta) {
+        var fmt = (meta && meta.format) ? meta.format : "";
+        var candidates = fmt === "md"
+          ? [{ url: "posts/" + encodeURIComponent(id) + ".md", type: "md" }]
+          : fmt === "html"
+            ? [{ url: "posts/" + encodeURIComponent(id) + ".html", type: "html" }]
+            : [
+                { url: "posts/" + encodeURIComponent(id) + ".md", type: "md" },
+                { url: "posts/" + encodeURIComponent(id) + ".html", type: "html" }
+              ];
 
-          fetch("posts/posts.json")
-            .then(function (r) { return r.json(); })
-            .then(function (posts) {
-              var p = posts.filter(function (x) { return x.id === id; })[0];
-              if (p && p.title) {
-                document.title = p.title + " — MATHASILV's LAB";
-                if (modTitle) modTitle.textContent = "TRANSMISSION // " + (p.date || id.toUpperCase());
-              }
+        function tryNext(idx) {
+          if (idx >= candidates.length) {
+            fail("Post não encontrado: posts/" + id);
+            return;
+          }
+          var c = candidates[idx];
+          fetch(c.url)
+            .then(function (r) {
+              if (!r.ok) throw new Error("not found");
+              return r.text();
             })
-            .catch(function () {});
+            .then(function (txt) {
+              if (c.type === "md") {
+                var headerHtml = "";
+                if (meta && meta.title && !/^\s*#\s+/m.test(txt.replace(/^---[\s\S]*?---\s*/, ""))) {
+                  headerHtml += "<h2>" + Site.esc(meta.title) + "</h2>";
+                }
+                if (meta && meta.date) {
+                  headerHtml += '<p class="post-meta-bar">DATA: ' + Site.esc(meta.date) +
+                    (meta.tags && meta.tags.length ? " | TAGS: " + Site.esc(meta.tags.join(", ")) : "") + "</p><hr />";
+                }
+                root.innerHTML = headerHtml + Site.renderMarkdown(txt);
+              } else {
+                root.innerHTML = txt;
+              }
+              if (metaFormat) metaFormat.textContent = c.type.toUpperCase();
+              finalizeImages();
+            })
+            .catch(function () {
+              tryNext(idx + 1);
+            });
+        }
+
+        tryNext(0);
+      }
+
+      fetch("posts/posts.json")
+        .then(function (r) { return r.json(); })
+        .then(function (posts) {
+          var sorted = posts.slice().sort(function (a, b) {
+            return (b.date || "").localeCompare(a.date || "");
+          });
+          var idx = -1;
+          for (var i = 0; i < sorted.length; i++) {
+            if (sorted[i].id === id) { idx = i; break; }
+          }
+          var p = idx >= 0 ? sorted[idx] : null;
+          if (p) {
+            document.title = (p.title || id) + " — MATHASILV's LAB";
+            if (modTitle) modTitle.textContent = "ARCHIVE // " + (p.date || id.toUpperCase());
+            if (modMeta) modMeta.textContent = (p.format || "html").toUpperCase();
+            if (metaDate) metaDate.textContent = p.date || "—";
+            if (metaTags && Array.isArray(p.tags)) {
+              metaTags.innerHTML = p.tags.map(function (tag) {
+                return '<span class="tag-chip">' + Site.esc(tag) + "</span>";
+              }).join("");
+            }
+            if (neighbors) {
+              var html = "";
+              if (idx > 0) {
+                html += '<a class="silver-btn" href="post.html?id=' + encodeURIComponent(sorted[idx - 1].id) + '">◀ MAIS RECENTE</a>';
+              }
+              if (idx >= 0 && idx < sorted.length - 1) {
+                html += '<a class="silver-btn" href="post.html?id=' + encodeURIComponent(sorted[idx + 1].id) + '">ANTERIOR ▶</a>';
+              }
+              neighbors.innerHTML = html;
+            }
+          }
+          loadContent(p);
         })
         .catch(function () {
-          fail("Post não encontrado: posts/" + id + ".html");
+          loadContent(null);
         });
     })();
   </script>

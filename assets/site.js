@@ -1,38 +1,16 @@
 /* ==========================================================================
-   MATHASILV's LAB — JS compartilhado (Chromecore / Y2K)
-   Expõe window.Site com helpers usados pelas páginas.
+   assets/site.js — Helpers compartilhados + Lightbox com navegação Prev/Next
    ========================================================================== */
 (function () {
   "use strict";
 
   function esc(s) {
     return String(s == null ? "" : s)
-      .replace(/&/g, "\x26amp;")
-      .replace(/</g, "\x26lt;")
-      .replace(/>/g, "\x26gt;")
-      .replace(/"/g, "\x26quot;")
-      .replace(/'/g, "\x26#39;");
-  }
-
-  function initFooterDates() {
-    var lm = document.getElementById("last-mod");
-    if (lm) lm.textContent = document.lastModified;
-    var md = document.getElementById("marquee-date");
-    if (md) md.textContent = new Date().toLocaleDateString("pt-BR").toUpperCase();
-  }
-
-  function initClock() {
-    var el = document.getElementById("os-clock");
-    if (!el) return;
-    function tick() {
-      var now = new Date();
-      var hh = String(now.getHours()).padStart(2, "0");
-      var mm = String(now.getMinutes()).padStart(2, "0");
-      var ss = String(now.getSeconds()).padStart(2, "0");
-      el.textContent = hh + ":" + mm + ":" + ss;
-    }
-    tick();
-    setInterval(tick, 1000);
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function initLightbox() {
@@ -41,14 +19,45 @@
     var lbImg = lb.querySelector("#lightbox-img") || lb.querySelector("img");
     var lbInfo = lb.querySelector("#lightbox-info");
     var lbClose = lb.querySelector("#lightbox-close");
+    var lbPrev = lb.querySelector("#lightbox-prev");
+    var lbNext = lb.querySelector("#lightbox-next");
     var lbWin = lb.querySelector(".lightbox-window");
 
-    function open(src, caption) {
+    var galleryNodes = [];
+    var currentIdx = -1;
+
+    function showItem(idx) {
+      if (!galleryNodes.length) return;
+      currentIdx = (idx + galleryNodes.length) % galleryNodes.length;
+      var node = galleryNodes[currentIdx];
+      var src = node.src;
+      var cap = node.getAttribute("data-lightbox") || node.alt || "";
       if (lbImg) {
         lbImg.src = src;
-        lbImg.alt = caption || "Preview";
+        lbImg.alt = cap;
       }
-      if (lbInfo) lbInfo.textContent = caption || "VISUAL ARCHIVE";
+      if (lbInfo) {
+        var counter = galleryNodes.length > 1 ? " [" + (currentIdx + 1) + "/" + galleryNodes.length + "]" : "";
+        lbInfo.textContent = (cap || "VISUAL ARCHIVE") + counter;
+      }
+      if (lbPrev) lbPrev.style.display = galleryNodes.length > 1 ? "inline-block" : "none";
+      if (lbNext) lbNext.style.display = galleryNodes.length > 1 ? "inline-block" : "none";
+    }
+
+    function open(src, caption, clickedEl) {
+      galleryNodes = Array.prototype.slice.call(document.querySelectorAll("img[data-lightbox]"));
+      var idx = clickedEl ? galleryNodes.indexOf(clickedEl) : -1;
+      if (idx >= 0) {
+        showItem(idx);
+      } else {
+        if (lbImg) {
+          lbImg.src = src;
+          lbImg.alt = caption || "";
+        }
+        if (lbInfo) lbInfo.textContent = caption || "VISUAL ARCHIVE";
+        if (lbPrev) lbPrev.style.display = "none";
+        if (lbNext) lbNext.style.display = "none";
+      }
       lb.style.display = "flex";
     }
 
@@ -68,30 +77,29 @@
         e.stopPropagation();
       });
     }
-    if (lbClose) {
-      lbClose.addEventListener("click", close);
-    }
+    if (lbClose) lbClose.addEventListener("click", close);
+    if (lbPrev) lbPrev.addEventListener("click", function () { showItem(currentIdx - 1); });
+    if (lbNext) lbNext.addEventListener("click", function () { showItem(currentIdx + 1); });
 
     document.addEventListener("keydown", function (e) {
+      if (lb.style.display !== "flex") return;
       if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft" && galleryNodes.length > 1) showItem(currentIdx - 1);
+      else if (e.key === "ArrowRight" && galleryNodes.length > 1) showItem(currentIdx + 1);
     });
 
     document.addEventListener("click", function (e) {
       var t = e.target.closest("img[data-lightbox]");
       if (!t) return;
       e.preventDefault();
-      open(t.src, t.getAttribute("data-lightbox") || t.alt || "");
+      open(t.src, t.getAttribute("data-lightbox") || t.alt || "", t);
     });
   }
 
   var Site = window.Site || {};
   Site.esc = esc;
-  Site.initFooterDates = initFooterDates;
-  Site.initClock = initClock;
   Site.initLightbox = initLightbox;
   Site.init = function () {
-    initFooterDates();
-    initClock();
     initLightbox();
   };
 
