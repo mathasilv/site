@@ -6,10 +6,10 @@
   "use strict";
 
   var LINKS = [
-    { href: "index.html",    label: "INDEX",   code: "01" },
-    { href: "projects.html", label: "POSTS",   code: "02" },
-    { href: "gallery.html",  label: "GALLERY", code: "03" },
-    { href: "mailto:msouza449@gmail.com", label: "CONTACT", code: "04" }
+    { href: "index.html",    label: "INDEX" },
+    { href: "projects.html", label: "POSTS" },
+    { href: "gallery.html",  label: "GALLERY" },
+    { href: "mailto:msouza449@gmail.com", label: "CONTACT" }
   ];
 
   // Emblema vetorial Chromecore puro (esfera + anel orbital metálico)
@@ -52,7 +52,6 @@
       var aria = isActive ? ' aria-current="page"' : "";
       return (
         '<a href="' + link.href + '" class="' + cls + '"' + aria + ">" +
-        '  <span class="tab-idx">' + link.code + "</span>" +
         "  <span>" + link.label + "</span>" +
         "</a>"
       );
